@@ -1,3 +1,4 @@
+import { provideTaiga } from "@taiga-ui/core";
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { providePrimeNG } from 'primeng/config';
@@ -23,6 +24,7 @@ export const appConfig: ApplicationConfig = {
 
     }),
     provideRouter(routes),
-    provideHttpClient()
-  ]
+    provideHttpClient(),
+        provideTaiga()
+    ]
 };

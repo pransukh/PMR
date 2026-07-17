@@ -3,6 +3,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Button } from "primeng/button";
 import { Router } from "@angular/router";
+import InputField from '../../utils/inputField/inputField.component';
+import DropDownMenu from '../../utils/dropDownMenu/dropDownMenu.component';
+import Calendar from '../../utils/calendar/calendar.component';
 // Simple interfaces to model the data
 interface Doctor {
   id: number;
@@ -25,7 +28,7 @@ interface Department {
     selector: "ht-appointmentScheduling",
     templateUrl: "./appointmentScheduling.component.html",
     styleUrl: "./appointmentScheduling.component.css",
-    imports: [Button,CommonModule, FormsModule, ReactiveFormsModule],
+    imports: [Button,CommonModule, FormsModule, ReactiveFormsModule, InputField, Calendar,DropDownMenu]
 })
 class AppointmentScheduling {
 
@@ -102,6 +105,7 @@ doctorsAvailable:Doctor[] = [
 
   // Step 1 Trigger: Triggered on input change or search button click
   searchDoctors() {
+    console.log("herererere")
     if (this.searchDate || this.drNameSearch || this.selectedDepartment) {
       // Mock API response matching the image layout grid
       this.doctors = this.doctorsAvailable.filter((doc) => {
@@ -129,6 +133,7 @@ doctorsAvailable:Doctor[] = [
       this.selectedDoctor = null;
       this.selectedSlot = null;
     }
+    console.log(this.doctors);
   }
 
   // Step 2 Selection

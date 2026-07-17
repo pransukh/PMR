@@ -13,18 +13,17 @@
         <ht-inputField label="Dr. Name" />
     </div>
 </div>
-
-<div class="card p-4 surface-card shadow-2 border-round">
+<div class="p-4 bg-white rounded shadow-md">
   
-  <div class="grid col-12 mb-4">
-    <div class="col-12 md:col-4 p-2">
-      <input type="date" [(ngModel)]="searchDate" (change)="searchDoctors()" class="w-full p-inputtext p-2 border-1 surface-border border-round" placeholder="Date">
+  <div class="grid grid-cols-12 gap-4 mb-4">
+    <div class="col-span-12 md:col-span-4 p-2">
+      <input type="date" [(ngModel)]="searchDate" (change)="searchDoctors()" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Date">
     </div>
-    <div class="col-12 md:col-4 p-2" >
+    <div class="col-span-12 md:col-span-4 p-2">
       <select [disabled]="searchDate == ''"
       [(ngModel)]="selectedDepartment" 
       (change)="searchDoctors()" 
-      class="w-full p-inputtext p-2 border-1 surface-border border-round"
+      class="w-full p-2 border border-gray-300 rounded bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
       >
       <option [ngValue]="null" selected>Select Department</option>
       @for (dept of departments; track dept.id) {
@@ -32,27 +31,26 @@
       }
     </select>
     </div>
-    <div class="col-12 md:col-4 p-2" >
-      <input type="text" [(ngModel)]="drNameSearch" (input)="searchDoctors()" class="w-full p-inputtext p-2 border-1 surface-border border-round" placeholder="Dr. Name" [disabled]="searchDate == ''">
+    <div class="col-span-12 md:col-span-4 p-2">
+      <input type="text" [(ngModel)]="drNameSearch" (input)="searchDoctors()" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Dr. Name" [disabled]="searchDate == ''">
     </div>
     
-    <!-- <div class="col-12 md:col-4 p-2">
-      <input type="text" [(ngModel)]="departmentName" (input)="searchDoctors()" class="w-full p-inputtext p-2 border-1 surface-border border-round" placeholder="Department Name" [disabled]="searchDate == ''">
+    <!-- <div class="col-span-12 md:col-span-4 p-2">
+      <input type="text" [(ngModel)]="departmentName" (input)="searchDoctors()" class="w-full p-2 border border-gray-300 rounded" placeholder="Department Name" [disabled]="searchDate == ''">
     </div> -->
   </div>
 
   @if (doctors.length > 0) {
-    <div class="col-12 border-1 surface-border border-round p-3 mb-4 bg-white">
-      <h3 class="mt-0 text-600 font-medium text-sm">Available Doctors</h3>
+    <div class="col-span-12 border border-gray-300 rounded p-3 mb-4 bg-white">
+      <h3 class="mt-0 text-gray-500 font-medium text-sm">Available Doctors</h3>
       <div class="flex flex-wrap gap-3">
         @for (doc of doctors; track doc.id) {
           <div 
             (click)="selectDoctor(doc)"
-            [class.border-primary]="selectedDoctor?.id === doc.id"
-            class="cursor-pointer border-1 surface-border border-round p-2 flex flex-column align-items-center justify-content-center text-center hover:bg-lightgray transition-all"
-            style="width: 100px; height: 100px;">
-            <img [src]="doc.image" alt="Dr" class="border-round mb-1" style="width: 60px; height: 60px;">
-            <span class="text-xs font-semibold text-overflow-ellipsis overflow-hidden max-w-full white-space-nowrap">{{ doc.name }}</span>
+            [class.border-blue-600]="selectedDoctor?.id === doc.id"
+            class="cursor-pointer border border-gray-300 rounded p-2 flex flex-col items-center justify-center text-center hover:bg-gray-100 transition-all w-[100px] h-[100px]">
+            <img [src]="doc.image" alt="Dr" class="rounded mb-1 w-[60px] h-[60px]">
+            <span class="text-xs font-semibold truncate max-w-full block">{{ doc.name }}</span>
           </div>
         }
       </div>
@@ -60,27 +58,27 @@
   }
 
   @if (selectedDoctor) {
-    <div class="col-12 border-round p-4 mb-4" style="background: linear-gradient(180deg, #D4E6F7 0%, #A9CBEF 100%);">
-      <div class="grid text-center font-medium mb-3">
-        <div class="col-3 bg-white border-round p-2 border-1 surface-border">{{ selectedDoctor.name }}</div>
-        <div class="col-3 bg-white border-round p-2 border-1 surface-border ml-2">{{ searchDate | date: 'dd-MMM-yyyy' }}</div>
-        <div class="col-3 bg-white border-round p-2 border-1 surface-border ml-2">{{ getWeekdayName(searchDate) }}</div>
+    <div class="col-span-12 rounded p-4 mb-4 bg-gradient-to-b from-[#D4E6F7] to-[#A9CBEF]">
+      <div class="grid grid-cols-12 gap-4 text-center font-medium mb-3">
+        <div class="col-span-4 bg-white rounded p-2 border border-gray-300">{{ selectedDoctor.name }}</div>
+        <div class="col-span-4 bg-white rounded p-2 border border-gray-300">{{ searchDate | date: 'dd-MMM-yyyy' }}</div>
+        <div class="col-span-4 bg-white rounded p-2 border border-gray-300">{{ getWeekdayName(searchDate) }}</div>
       </div>
 
-      <div class="grid">
-        <div class="col-12 md:col-4 p-2">
-          <div class="bg-white border-round p-3 shadow-1 text-center h-full">
-            <span class="block text-700 font-medium mb-3">Morning</span>
-            <div class="grid shadow-3 p-2 border-round">
+      <div class="grid grid-cols-12 gap-4">
+        <div class="col-span-12 md:col-span-4 p-2">
+          <div class="bg-white rounded p-3 shadow-sm text-center h-full">
+            <span class="block text-gray-700 font-medium mb-3">Morning</span>
+            <div class="grid grid-cols-12 gap-2 shadow-lg p-2 rounded">
               @for (slot of morningSlots; track slot.time) {
-                <div class="col-6 p-1">
+                <div class="col-span-6 p-1">
                   <button 
                     (click)="selectSlot(slot)"
                     [class.bg-red-600]="slot.status === 'booked'"
                     [class.text-white]="slot.status === 'booked' || selectedSlot === slot.time"
                     [class.bg-blue-100]="slot.status === 'available' && selectedSlot !== slot.time"
-                    [class.bg-primary]="selectedSlot === slot.time"
-                    class="w-full border-round border-none p-2 font-medium cursor-pointer text-xs transition-colors py-3">
+                    [class.bg-blue-600]="selectedSlot === slot.time"
+                    class="w-full rounded border-none p-2 font-medium cursor-pointer text-xs transition-colors py-3">
                     {{ slot.time }}
                   </button>
                 </div>
@@ -89,19 +87,19 @@
           </div>
         </div>
 
-        <div class="col-12 md:col-4 p-2">
-          <div class="bg-white border-round p-3 shadow-1 text-center h-full">
-            <span class="block text-700 font-medium mb-3">After Noon</span>
-            <div class="grid shadow-3 p-2 border-round">
+        <div class="col-span-12 md:col-span-4 p-2">
+          <div class="bg-white rounded p-3 shadow-sm text-center h-full">
+            <span class="block text-gray-700 font-medium mb-3">After Noon</span>
+            <div class="grid grid-cols-12 gap-2 shadow-lg p-2 rounded">
               @for (slot of afternoonSlots; track slot.time) {
-                <div class="col-6 p-1">
+                <div class="col-span-6 p-1">
                   <button 
                     (click)="selectSlot(slot)"
                     [class.bg-red-600]="slot.status === 'booked'"
                     [class.text-white]="slot.status === 'booked' || selectedSlot === slot.time"
                     [class.bg-blue-100]="slot.status === 'available' && selectedSlot !== slot.time"
-                    [class.bg-primary]="selectedSlot === slot.time"
-                    class="w-full border-round border-none p-2 font-medium cursor-pointer text-xs transition-colors py-3">
+                    [class.bg-blue-600]="selectedSlot === slot.time"
+                    class="w-full rounded border-none p-2 font-medium cursor-pointer text-xs transition-colors py-3">
                     {{ slot.time }}
                   </button>
                 </div>
@@ -110,19 +108,19 @@
           </div>
         </div>
 
-        <div class="col-12 md:col-4 p-2">
-          <div class="bg-white border-round p-3 shadow-1 text-center h-full">
-            <span class="block text-700 font-medium mb-3">Evening</span>
-            <div class="grid shadow-3 p-2 border-round">
+        <div class="col-span-12 md:col-span-4 p-2">
+          <div class="bg-white rounded p-3 shadow-sm text-center h-full">
+            <span class="block text-gray-700 font-medium mb-3">Evening</span>
+            <div class="grid grid-cols-12 gap-2 shadow-lg p-2 rounded">
               @for (slot of eveningSlots; track slot.time) {
-                <div class="col-6 p-1">
+                <div class="col-span-6 p-1">
                   <button 
                     (click)="selectSlot(slot)"
                     [class.bg-red-600]="slot.status === 'booked'"
                     [class.text-white]="slot.status === 'booked' || selectedSlot === slot.time"
                     [class.bg-blue-100]="slot.status === 'available' && selectedSlot !== slot.time"
-                    [class.bg-primary]="selectedSlot === slot.time"
-                    class="w-full border-round border-none p-2 font-medium cursor-pointer text-xs transition-colors py-3">
+                    [class.bg-blue-600]="selectedSlot === slot.time"
+                    class="w-full rounded border-none p-2 font-medium cursor-pointer text-xs transition-colors py-3">
                     {{ slot.time }}
                   </button>
                 </div>
@@ -135,52 +133,52 @@
   }
 
   @if (selectedSlot) {
-    <form [formGroup]="patientForm" class="col-12 border-round p-4" style="background-color: #A3C5EA;" [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+    <form [formGroup]="patientForm" class="col-span-12 rounded p-4 bg-[#A3C5EA]" (ngSubmit)="onSubmit()">
       
-      <h3 class="text-900 font-medium mt-0 mb-3">Patient Information</h3>
-      <div class="grid mb-4">
-        <div class="col-12 md:col-4 p-2">
-          <input type="text" formControlName="firstName" class="w-full p-2 border-1 border-round surface-border" placeholder="First Name">
+      <h3 class="text-gray-900 font-medium mt-0 mb-3">Patient Information</h3>
+      <div class="grid grid-cols-12 gap-4 mb-4">
+        <div class="col-span-12 md:col-span-4 p-2">
+          <input type="text" formControlName="firstName" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="First Name">
         </div>
-        <div class="col-12 md:col-4 p-2">
-          <input type="text" formControlName="middleName" class="w-full p-2 border-1 border-round surface-border" placeholder="Middle Name">
+        <div class="col-span-12 md:col-span-4 p-2">
+          <input type="text" formControlName="middleName" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Middle Name">
         </div>
-        <div class="col-12 md:col-4 p-2">
-          <input type="text" formControlName="lastName" class="w-full p-2 border-1 border-round surface-border" placeholder="Last Name">
+        <div class="col-span-12 md:col-span-4 p-2">
+          <input type="text" formControlName="lastName" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Last Name">
         </div>
-        <div class="col-12 md:col-4 p-2">
-          <input type="text" formControlName="primaryPhone" class="w-full p-2 border-1 border-round surface-border" placeholder="Primary Phone">
+        <div class="col-span-12 md:col-span-4 p-2">
+          <input type="text" formControlName="primaryPhone" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Primary Phone">
         </div>
-        <div class="col-12 md:col-4 p-2">
-          <input type="text" formControlName="secondaryPhone" class="w-full p-2 border-1 border-round surface-border" placeholder="Secondary Phone">
+        <div class="col-span-12 md:col-span-4 p-2">
+          <input type="text" formControlName="secondaryPhone" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Secondary Phone">
         </div>
-        <div class="col-12 md:col-4 p-2">
-          <input type="email" formControlName="email" class="w-full p-2 border-1 border-round surface-border" placeholder="Email">
-        </div>
-      </div>
-
-      <h3 class="text-900 font-medium mt-0 mb-3">Emergency Contact Information</h3>
-      <div class="grid mb-4">
-        <div class="col-12 md:col-4 p-2">
-          <input type="text" formControlName="emergencyContactName" class="w-full p-2 border-1 border-round surface-border" placeholder="Emergency Contact Name">
-        </div>
-        <div class="col-12 md:col-4 p-2">
-          <input type="text" formControlName="emergencyPhone" class="w-full p-2 border-1 border-round surface-border" placeholder="Emergency Phone">
-        </div>
-        <div class="col-12 md:col-4 p-2">
-          <input type="text" formControlName="emergency2ndPhone" class="w-full p-2 border-1 border-round surface-border" placeholder="Emergency 2nd Phone">
+        <div class="col-span-12 md:col-span-4 p-2">
+          <input type="email" formControlName="email" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Email">
         </div>
       </div>
 
-      <div class="grid mb-4">
-        <div class="col-12 p-2">
-          <textarea formControlName="description" rows="4" class="w-full p-2 border-1 border-round surface-border" placeholder="Description" style="resize: none;"></textarea>
+      <h3 class="text-gray-900 font-medium mt-0 mb-3">Emergency Contact Information</h3>
+      <div class="grid grid-cols-12 gap-4 mb-4">
+        <div class="col-span-12 md:col-span-4 p-2">
+          <input type="text" formControlName="emergencyContactName" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Emergency Contact Name">
+        </div>
+        <div class="col-span-12 md:col-span-4 p-2">
+          <input type="text" formControlName="emergencyPhone" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Emergency Phone">
+        </div>
+        <div class="col-span-12 md:col-span-4 p-2">
+          <input type="text" formControlName="emergency2ndPhone" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Emergency 2nd Phone">
         </div>
       </div>
 
-      <div class="flex justify-content-end gap-3 mt-3">
-        <button type="button" (click)="onCancel()" class="p-button p-component bg-white text-700 border-1 surface-border border-round px-4 py-2 font-medium cursor-pointer hover:bg-gray-100">Cancel</button>
-        <button type="submit" class="p-button p-component bg-primary text-white border-none border-round px-4 py-2 font-medium cursor-pointer hover:bg-primary-reverse">OK</button>
+      <div class="grid grid-cols-12 gap-4 mb-4">
+        <div class="col-span-12 p-2">
+          <textarea formControlName="description" rows="4" class="w-full p-2 border border-gray-300 rounded resize-none focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Description"></textarea>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-3 mt-3">
+        <button type="button" (click)="onCancel()" class="bg-white text-gray-700 border border-gray-300 rounded px-4 py-2 font-medium cursor-pointer hover:bg-gray-100 transition-colors">Cancel</button>
+        <button type="submit" class="bg-blue-600 text-white border-none rounded px-4 py-2 font-medium cursor-pointer hover:bg-blue-700 transition-colors">OK</button>
       </div>
 
     </form>

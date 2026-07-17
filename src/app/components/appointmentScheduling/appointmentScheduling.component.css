@@ -1,15 +1,211 @@
+
+  
 .apmntWeekDay {
     display: flex;
     justify-content: center;
     border-radius: 10px;
     background-color: #111827;
     color: white;
-    min-height: 30px;
     align-items: center;
 }
 
-.apmntWeekDay.disabled {
+.apmntWeekDay.disable-day {
     background-color: #a3a4a6;
+    cursor: not-allowed;
+}
+
+.grid-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    column-gap: 12px;
+    row-gap:12px;
+    justify-items: center;
+    padding:12px;
+    
+}
+
+.doc-info-container {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    height: auto;
+    border-radius: 8px;
+    overflow: hidden;
+    border:1px solid #e3e7ee;
+    padding: 5px;
+    box-sizing: content-box;
+    cursor: pointer;
+}
+
+.img-container{
+    height: 300px;
+    width: 300px;
+    border-radius: 5px;
+    border:1px solid #e3e7ee;
+}
+.img-container .doc-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.name-n-dep{
+ display: flex;
+ flex-direction: column;
+ gap: 5px;
+ box-sizing: content-box;
+ padding: 15px;
+ font-family: Arial, Helvetica, sans-serif;
+}
+
+.doc-name{
+    
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.dep-name{
+    font-size: 14px;
+    color: #667085;
+}
+.appointment-search{
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    gap: 4px
+}
+
+/* .grid-container {
+    display: grid;
+    grid-template-columns: 250px 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    grid-auto-rows: 30px 200px;
+    column-gap: 4px;
+    row-gap: 8px;
+
+    grid-template-areas:
+        "box-img box-mon      box-tue      box-wed      box-thu      box-fri      box-sat      box-sun"
+        "box-img box-mon-time box-tue-time box-wed-time box-thu-time box-fri-time box-sat-time box-sun-time";
+} */
+
+.grid-time-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-auto-rows: 40px;
+    border: 1px solid #e3e7ee;
+}
+
+.time-slot-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 36px;
+    cursor: pointer;
+    font-size: clamp(8px, 12px, 16px);
+}
+
+.disable-slot {
+    text-decoration: line-through;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.time-slot-cell:not(.disable-slot):hover {
+    background-color: blue;
+    color: white;
+}
+
+.grid-time-container .not-available {
+   cursor:not-allowed
+}
+
+/* Header */
+.schedule-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.schedule-header-left {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    align-items: center;
+}
+
+.schedule-title {
+    font-size: 20px;
+}
+
+.schedule-header-right {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding: 10px;
+}
+
+/* Search Section */
+.search-slot-container {
+    row-gap: 20px;
+    padding: 15px 15px 15px 15px;
+    border: 1px solid #e3e7ee;
+    background-color: white;
+    border-radius: 12px;
+    height: auto;
+    width: 100%;
+}
+
+.search-slot-title {
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #667085;
+}
+
+/* Available Doctors */
+.available-doctors-container {
+    box-sizing: border-box;
+    margin-top: 20px;
+    row-gap: 20px;
+    padding: 15px 15px 15px 15px;
+    border: 1px solid #e3e7ee;
+    background-color: white;
+    border-radius: 12px;
+    height: auto;
+    width: 100%;
+}
+
+.available-doctors-title {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #667085;
+}
+
+.available-doctors-scroll {
+    overflow-y: auto;
+    max-height: 800px;
+}
+
+/* Department Card */
+.department-container {
+    box-sizing: border-box;
+    margin-top: 20px;
+    row-gap: 20px;
+    padding: 15px 15px 15px 15px;
+    border: 1px solid #e3e7ee;
+    background-color: white;
+    border-radius: 12px;
+    height: auto;
+    width: 100%;
+}
+
+.department-title {
+    margin-bottom: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #667085;
+    font-family: sans-serif;
 }
 .disabled {
   opacity: 0.5;                 /* Grays out the div */

@@ -1,0 +1,37 @@
+/* Connects the anchor target */
+.button-style {
+    anchor-name: --menu-button-anchor;
+}
+
+/* Base styles for the popover */
+.menu-style {
+    position-anchor: --menu-button-anchor;
+    position: absolute;
+    margin: 0;
+    inset: auto;
+    top: anchor(bottom);
+    right: anchor(right);
+    margin-block-start: 8px;
+    
+    /* Ensure there's a predictable default size */
+    width: 320px; 
+    height: auto;
+}
+
+/* Styles applied when the popover opens */
+.menu-style:popover-open {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    /* Using width instead of only max-width prevents it from shrinking */
+    width: 350px; 
+    max-width: 90vw; /* Keeps it responsive on smaller screens */
+}
+
+/* Fallback/Alternative position */
+@position-try --bottom {
+    inset: auto;
+    top: anchor(bottom);
+    right: anchor(left);
+    margin: 0;
+    margin-right: 10px;
+}

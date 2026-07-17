@@ -92,6 +92,10 @@
     overflow: auto;
     background-color: #F4F6F9;
   }
+
+  .page-container {
+    width: 100%;
+}
   
   .main-footer {
     padding: 10px 15px;

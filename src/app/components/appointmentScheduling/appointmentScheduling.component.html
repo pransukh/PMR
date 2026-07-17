@@ -1,9 +1,16 @@
-<div class="col-12" style="display: flex; flex-direction: row; justify-content: space-between; margin-bottom: 20px;">
-    <div style="display: flex; flex-direction: row; gap: 15px; align-items: center;">
-        <h2 style="font-size: 20px;">Schedule Appointment</h2>
+<div class="mx-auto">
+    <h1 class="text-5xl font-bold tracking-tight text-gray-700 my-4">Schedule Appointment</h1>
+</div>
+
+<div class="search-slot-container">
+    <div class="search-slot-title">
+        Search For Slot / Doctor
     </div>
-    <div style="display:flex; gap:5px; align-items: center; padding: 10px;">
-        <p-button label="Back To Appointment List" severity="info" (click)="backToAppointmentList()" />
+    <div
+        class="grid lg:grid-cols-3 md:grid-cols-1 sm:grid-cols-1 content-center justify-items-center items-center auto-rows-[100px]">
+        <div class="flex shrink grow"><ht-calendar /></div>
+        <ht-dropDownMenu />
+        <ht-inputField label="Dr. Name" />
     </div>
 </div>
 

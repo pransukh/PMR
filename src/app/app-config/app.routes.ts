@@ -65,10 +65,7 @@ export const routes: Routes = [
     path:'calendar',
     component: Calendar
   },
-  {
-    path:'dd',
-    component: DropDownMenu
-  }
+
 
   // {
   //   path: 'patient-registration',

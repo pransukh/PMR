@@ -6,6 +6,9 @@ import { Router } from "@angular/router";
 import InputField from '../../utils/inputField/inputField.component';
 import DropDownMenu from '../../utils/dropDownMenu/dropDownMenu.component';
 import Calendar from '../../utils/calendar/calendar.component';
+
+
+
 // Simple interfaces to model the data
 interface Doctor {
   id: number;

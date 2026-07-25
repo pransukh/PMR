@@ -20,16 +20,6 @@
     "@angular/platform-browser-dynamic": "^20.3.25",
     "@angular/router": "^20.3.25",
     "@primeuix/themes": "^2.0.3",
-    "@taiga-ui/addon-charts": "^5.15.0",
-    "@taiga-ui/addon-commerce": "^5.15.0",
-    "@taiga-ui/addon-doc": "^5.15.0",
-    "@taiga-ui/addon-mobile": "^5.15.0",
-    "@taiga-ui/addon-table": "^5.15.0",
-    "@taiga-ui/cdk": "^5.15.0",
-    "@taiga-ui/core": "^5.15.0",
-    "@taiga-ui/icons": "^5.15.0",
-    "@taiga-ui/kit": "^5.15.0",
-    "@taiga-ui/layout": "^5.15.0",
     "@tailwindcss/cli": "^4.3.2",
     "@tailwindcss/postcss": "^4.3.2",
     "date-fns": "^4.4.0",
@@ -55,6 +45,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "less": "^4.2.0",
     "typescript": "~5.9.3"
   }
 }

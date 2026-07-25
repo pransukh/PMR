@@ -1,12 +1,12 @@
-<tui-root>
-<div class="app-layout">
+
+<div class="flex h-screen font-sans">
 
     <!-- SIDEBAR -->
-    @if (sidebarService.isSidebarOpen()) {
-    <aside class="sidebar">
 
-        <div class="sidebar-header">
-            Patient Management
+    <aside [class.hidden]="!sidebarService.isSidebarOpen()" class="lg:flex  flex-col bg-[#111827] text-white w-64 ">
+        <div
+            class="flex justify-center place-items-center place-content-center p-5 font-bold border-b-2 border-gray-600  mb-3">
+            <div class="h-12 flex items-center font-bold text-center"> Patient Management</div>
         </div>
 
         <nav class="sidebar-nav">
@@ -30,26 +30,58 @@
         </div>
 
     </aside>
-    }
 
+    <div [class.hidden]="!sidebarService.isSidebarOpen()"
+        class="fixed top-0 left-0 w-screen h-screen lg:hidden flex flex-col bg-[#111827] text-white z-50 overflow-hidden">
+
+
+
+        <!-- The navigation links inside the overlay can scroll independently if they overflow vertically -->
+        <nav class="sidebar-nav flex-1 overflow-y-auto p-5">
+            <a (click)="sidebarService.toggle()" routerLink="/dashboard" routerLinkActive="active"><span
+                    style="margin-right: 10px;">📊</span>Dashboard</a>
+            <a (click)="sidebarService.toggle()" routerLink="/appointments" routerLinkActive="active"><span
+                    style="margin-right: 10px;">🗓️</span>Appointments</a>
+            <a (click)="sidebarService.toggle()" routerLink="/users" routerLinkActive="active"><span
+                    style="margin-right: 10px;">🙋‍♂️</span>Users</a>
+            <a (click)="sidebarService.toggle()" routerLink="/patients" routerLinkActive="active"><span
+                    style="margin-right: 10px; background-color: white; border-radius: 20px;">🦽</span>Patients</a>
+            <a (click)="sidebarService.toggle()" routerLink="/reports" routerLinkActive="active"><span
+                    style="margin-right: 10px;">📜</span>Reports</a>
+            <a (click)="sidebarService.toggle()" routerLink="/settings" routerLinkActive="active"><span
+                    style="margin-right: 10px;">⚙️</span>Settings</a>
+            <a (click)="sidebarService.toggle()" routerLink="/logout" routerLinkActive="active"><span
+                    style="margin-right: 10px;">📴</span>Logout</a>
+        </nav>
+
+        <!-- Header container for the close actions -->
+        <div class="fixed bottom-0 flex justify-center place-items-center h-16 w-full bg-red-500 px-6 border-b border-gray-700 cursor-pointer"
+            (click)="sidebarService.toggle()">
+            <span class="text-2xl font-bold">✕</span>
+        </div>
+    </div>
     <!-- MAIN -->
     <main class="main">
 
         <header class="main-header">
             <ht-app-header></ht-app-header>
         </header>
-
-        <section class="content">
-            <div class="page-container">
-                <router-outlet></router-outlet>
+        
+        <section class="flex flex-1 flex-col p-7 bg-red-500 " >
+            <div [class.hidden]="sidebarService.isSidebarOpen() " >
+                <div class="page-container">
+                    <router-outlet></router-outlet>
+                </div>
             </div>
+
         </section>
 
-        <footer class="main-footer">
-            CompSom Copyright © 2026
-        </footer>
+
+       
 
     </main>
-
+    
 </div>
-</tui-root>
+<footer class="main-footer">
+    CompSom Copyright © 2026
+</footer>

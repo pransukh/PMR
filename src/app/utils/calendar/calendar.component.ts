@@ -1,4 +1,4 @@
-﻿import { Component, ElementRef, HostListener, ViewChild } from "@angular/core";
+﻿import { Component, ElementRef, HostListener, Input, ViewChild } from "@angular/core";
 import { Router } from "@angular/router";
 import { CommonModule } from "@angular/common";
 
@@ -11,6 +11,33 @@ import { CommonModule } from "@angular/common";
 })
 
 class Calendar {
+
+  @Input() min! :boolean;
+  @Input() max! :boolean;
+  @Input() disableFuture! :boolean;
+  @Input() mode: 'single' | 'range' | 'multiple' = 'single';
+  @Input() highlightCurrentDate! :boolean;
+  @Input() blockedDates! : string[];
+
+  ngOnInit(){
+    switch(this.mode ){
+      case 'single':
+        this.selectSingleDate();
+        break;
+      case 'range':
+        break;
+      case 'multiple':
+        
+        break;
+
+    }
+  }
+
+  selectSingleDate(){
+
+  }
+
+  
   // Grab a reference to the outermost container element
   @ViewChild('calendarContainer') calendarContainer!: ElementRef;
   // Listen to global document click events
@@ -27,27 +54,22 @@ class Calendar {
       this.isCalendarOpen = false;
     }
   }
+
+
   isCalendarOpen = false;
-  toggleCalendar() {
-    console.log("was: ", this.isCalendarOpen === true ? 'opened' : 'closed')
-    this.isCalendarOpen = !this.isCalendarOpen;
-    console.log("is now: ", this.isCalendarOpen === true ? 'opened' : 'closed')
-
-  }
-
-  log(message: string) {
-    console.log(message);
-  }
-
   submitting = false;
+  selectedDate = "";
+  isSelected = true;
+  selectedDateToShow = "";
+  scheduledDate: string[] = ["14", "16"]
   selectedMenuItemValue = "Submitting ...";
+
+  secondDate = "";
+
   selectMenuItem(item: string) {
     this.selectedMenuItemValue = item;
   }
 
-
-  selectedDateToShow = "";
-  scheduledDate: string[] = ["14", "16"]
   onDateClick(date: any): void {
     if (!date || this.isPastDate(date)) {
       return;
@@ -55,18 +77,47 @@ class Calendar {
 
     this.selectedDateFunc(this.Months[this.currentMonth], date, this.currentYear);
     this.toggle(date);
-    this.toggleCalendar()
+    // this.toggleCalendar();
   }
+
   selectedDateFunc(month: string, date: string, year: number) {
     console.log(month, date, year)
     this.selectedDateToShow = month + "-" + date + "-" + year;
   }
-  selectedDate = "";
-  isSelected = true;
-
+  
   toggle(date: string) {
     this.selectedDate = date;
   }
+
+  toggleCalendar() {
+    this.isCalendarOpen = !this.isCalendarOpen;
+  }
+
+  //Date Range 
+  allDatesInRange: string[] = []
+  onMouseEnter(hoveredSecondDate: string) {
+
+    if (hoveredSecondDate && this.selectedDate) {
+
+      let start: any = this.selectedDate;
+      let end = hoveredSecondDate;
+      if (hoveredSecondDate > this.selectedDate) {
+        this.allDatesInRange = [];
+        for (start; start <= end; start++) {
+          this.allDatesInRange.push(start.toString());
+        }
+      } else {
+        this.allDatesInRange = [];
+        for (start; start <= end; start++) {
+          this.allDatesInRange.push(start.toString());
+        }
+      }
+
+    }
+  }
+
+  //Date Range End
+
 
   Days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 

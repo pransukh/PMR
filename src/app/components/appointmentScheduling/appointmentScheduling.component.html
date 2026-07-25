@@ -2,18 +2,18 @@
     <h1 class="text-5xl font-bold tracking-tight text-gray-700 my-4">Schedule Appointment</h1>
 </div>
 
-<div class="search-slot-container">
+<div class="search-slot-container shadow-md">
     <div class="search-slot-title">
         Search For Slot / Doctor
     </div>
     <div
         class="grid lg:grid-cols-3 md:grid-cols-1 sm:grid-cols-1 content-center justify-items-center items-center auto-rows-[100px]">
-        <div class="flex shrink grow"><ht-calendar /></div>
+        <ht-calendar mode="single" [blockedDates]="['20','21']"/>
         <ht-dropDownMenu />
-        <ht-inputField label="Dr. Name" />
+        <ht-inputField label="Dr. Name" /> 
     </div>
 </div>
-<div class="p-4 bg-white rounded shadow-md">
+<div class="my-4 p-4 bg-white rounded shadow-md search-slot-container">
   
   <div class="grid grid-cols-12 gap-4 mb-4">
     <div class="col-span-12 md:col-span-4 p-2">
@@ -34,10 +34,6 @@
     <div class="col-span-12 md:col-span-4 p-2">
       <input type="text" [(ngModel)]="drNameSearch" (input)="searchDoctors()" class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Dr. Name" [disabled]="searchDate == ''">
     </div>
-    
-    <!-- <div class="col-span-12 md:col-span-4 p-2">
-      <input type="text" [(ngModel)]="departmentName" (input)="searchDoctors()" class="w-full p-2 border border-gray-300 rounded" placeholder="Department Name" [disabled]="searchDate == ''">
-    </div> -->
   </div>
 
   @if (doctors.length > 0) {

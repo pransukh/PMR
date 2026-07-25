@@ -1,75 +1,33 @@
-<div class="grid grid-nogutter">
 
-    <div class="col-12" style="display: flex; flex-direction: row; justify-content: space-between; height: 65px;">
-        <div class="col-6" style="display: flex; align-items: center;">
-            <h2 style="font-family: Inter, -apple-system, BlinkMacSystemFont,Segoe UI,sans-serif; font-size: 20px;">
-                Appointments</h2>
+
+    <!-- Header -->
+    <div class="grid grid-cols-1 md:grid-cols-2 mb-4 shrink-0 bg-green-500">
+        <div class="flex justify-center md:justify-start">
+            <h1 class="text-[clamp(3rem,4vw,3rem)] font-bold tracking-tight text-gray-700 my-4">
+                Appointments
+            </h1>
         </div>
-        <div style="display:flex; gap:5px; align-items: center; padding: 10px;">
-        <p-button label="Schedule Appointment" severity="info" (click)="scheduleAppointment()" />
-    </div>
-    </div>
-
-</div>
-
-<div class="col-12" style="display: flex; flex-direction: row; gap: 15px">
-    <div class="col-12 appointment-card">
-        <div class="appointment-header">
-            <span style="font-weight: bold; font-size: 15px;">Patients List</span>
-            <!-- <span style="font-weight: bold; color: #2563EB; font-size: 15px; cursor: pointer;">View all</span> -->
+        <div class="order-1 md:order-2 flex flex-row gap-4 justify-center place-items-center md:justify-end">
+            <p-button class="w-auto" styleClass="text-[clamp(0.75rem,1.5vw,1rem)]" label="Close" severity="danger" />
         </div>
-        <div class="appointment-list">
-
-            <div class="card">
-                <!-- <div class="mb-4 flex gap-1">
-                    <p-button type="button" icon="pi pi-chevron-left" (click)="prev()" [disabled]="isFirstPage()" text />
-                    <p-button type="button" icon="pi pi-refresh" (click)="reset()" text />
-                    <p-button type="button" icon="pi pi-chevron-right" (click)="next()" [disabled]="isLastPage()" text />
-                </div> -->
-                <p-table [value]="pagedCustomers" stripedRows [paginator]="false" [rows]="rows"
-                    [tableStyle]="{ 'min-width': '50rem' }" [first]="first" [rowsPerPageOptions]="[5, 10, 20]"
-                    [showCurrentPageReport]="true"
-                    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries">
-                    <ng-template #header>
-                        <tr>
-                            <th style="width:10%">Patient</th>
-                            <th style="width:10%">Age</th>
-                            <th style="width:10%">Date & Time</th>
-                            <th style="width:10%">Status</th>
-                            <th style="width:10%">Doctor</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template #body let-customer>
-                        <tr>
-                            <td>{{ customer.name }}</td>
-                            <td>{{customer.age}}</td>
-                            <td>
-                                <p>{{customer.date}}</p>
-                                <span class="text-muted">{{customer.time}}</span>
-                            </td>
-                            <td>
-                                <p-tag *ngIf="customer.status?.toLowerCase() === 'discharged'" value="Discharged"
-                                    severity="danger">
-                                </p-tag>
-                                <p-tag *ngIf="customer.status?.toLowerCase() === 'admitted'" value="Admitted"
-                                    severity="contrast">
-                                </p-tag>
-                                <p-tag *ngIf="customer.status?.toLowerCase() === 'outpatient'" value="OutPatient"
-                                    severity="info">
-                                </p-tag>
-                            </td>
-                            <td>{{ customer.doctor }}</td>
-                        </tr>
-                    </ng-template>
-                </p-table>
+    </div>
+    
+    <div class="flex-1 bg-blue-700 h-full">
+        sdf
+    </div>
+    <!-- Cards go here -->
+    <!-- <div class="grid grid-cols-1 md:grid-cols-3 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-center">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="flex flex-col  items-start justify-start md:flex-row md:items-center md:justify-between text-gray-500">
+            <div class="text-lg">Oct 24, 2026 • 10:30 AM</div>
+            <div class="text-lg">Dr. Sarah Jenkins</div>
+        </div>
+        <div class="hidden md:flex items-center justify-end">
+            <div class="rounded-full bg-red-600 py-1 px-2.5 font-bold text-white text-sm uppercase">
+                Tomorrow
             </div>
         </div>
-        <div class="col-12" style="display: flex; justify-content: right;">
-            <p-paginator [first]="first" [rows]="rows" [totalRecords]="customers.length"
-                [rowsPerPageOptions]="[5,10,20,30]" [showCurrentPageReport]="true"
-                currentPageReportTemplate="Showing {first} to {last} of {totalRecords}"
-                (onPageChange)="onPageChange($event)">
-            </p-paginator>
-        </div>
-    </div>
-</div>
+    </div> -->

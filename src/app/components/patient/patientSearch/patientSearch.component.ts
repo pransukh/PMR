@@ -4,7 +4,6 @@ import { InputIconModule } from 'primeng/inputicon';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { FormsModule } from "@angular/forms";
-import { formatDate } from "date-fns";
 import { Button } from "primeng/button";
 import { DatePickerModule } from "primeng/datepicker";
 import { DividerModule } from "primeng/divider";
@@ -73,7 +72,9 @@ interface PatientClinicalInformation {
 class PatientSearch {
 
     constructor(private patientService: PatientRegistrationService) { }
+    countries: any[] | undefined;
 
+    selectedCountry: string | undefined;
     maritalStatusOptions = MARITAL_STATUS_OPTIONS;
     genderOptions = GENDER_OPTIONS;
     relationOptions = RELATION;
@@ -136,7 +137,8 @@ class PatientSearch {
     ];
 
     buildPatientPayload() {
-        const formattedDate = formatDate(this.patientPersonaleInformation.patientDOB, DATE_FORMAT.DD_MM_YYYY);
+        const formattedDate = "";
+        // formatDate(this.patientPersonaleInformation.patientDOB, DATE_FORMAT.DD_MM_YYYY);
         this.patientPersonaleInformation.patientDOB = formattedDate;
         return {
             personalInfo: this.patientPersonaleInformation,
@@ -222,6 +224,70 @@ class PatientSearch {
           balance: 5600.35
         },
         {
+            id: 1,
+            name: "Aarav Sharma",
+            country: "India",
+            status: "qualified",
+            verified: true,
+            balance: 1250.75
+          },
+          {
+            id: 2,
+            name: "Emily Johnson",
+            country: "USA",
+            status: "new",
+            verified: false,
+            balance: 340.0
+          },
+          {
+            id: 3,
+            name: "Mohammed Khan",
+            country: "UAE",
+            status: "negotiation",
+            verified: true,
+            balance: 9800.5
+          },
+          {
+            id: 4,
+            name: "Sophia Brown",
+            country: "UK",
+            status: "unqualified",
+            verified: false,
+            balance: 150.25
+          },
+          {
+            id: 5,
+            name: "Li Wei",
+            country: "China",
+            status: "renewal",
+            verified: true,
+            balance: 7200.0
+          },
+          {
+            id: 6,
+            name: "Carlos Martinez",
+            country: "Spain",
+            status: "qualified",
+            verified: true,
+            balance: 430.9
+          },
+          {
+            id: 7,
+            name: "Olivia Smith",
+            country: "Canada",
+            status: "new",
+            verified: false,
+            balance: 110.0
+          },
+          {
+            id: 8,
+            name: "Yuki Tanaka",
+            country: "Japan",
+            status: "negotiation",
+            verified: true,
+            balance: 5600.35
+          },
+          {
             id: 1,
             name: "Aarav Sharma",
             country: "India",

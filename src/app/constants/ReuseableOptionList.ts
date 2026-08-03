@@ -21,7 +21,7 @@ export const MARITAL_STATUS_OPTIONS: SelectOption<MaritalStatus>[] = [
 
 export const GENDER_OPTIONS: SelectOption<Gender>[] = [
     {label: 'Male', value:Gender.Male},
-    {label: 'Famale', value:Gender.Female},
+    {label: 'Female', value:Gender.Female},
     {label: 'Other', value:Gender.Other},
     {label: 'Not Disclosed', value:Gender.Not_Disclosed},
 ]

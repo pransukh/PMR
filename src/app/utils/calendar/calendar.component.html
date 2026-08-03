@@ -1,0 +1,122 @@
+<!-- Calendar -->
+<div #calendarContainer class="relative z-30" (click)="$event.stopPropagation()">
+
+
+    <div class="flex rounded-lg max-h-10 min-h-12 max-w-100  border-2 border-gray-300  relative">
+
+        <div class="w-[90%] relative">
+            <input class="peer h-full w-full px-2 outline-none font-bold text-gray-600 font-sans" [value]="dateInputField"
+                placeholder=" " />
+            <label class="pointer-events-none absolute left-3 -top-2 bg-gray-100 px-1 text-xs text-gray-500 transition-all duration-200
+                peer-placeholder-shown:top-3
+                peer-placeholder-shown:text-sm
+                peer-focus:-top-2
+                peer-focus:text-xs">
+                Select Appointment Date
+            </label>
+        </div>
+
+        <button (click)="toggleCalendar(); $event.stopPropagation()"
+            class="peer rounded-tr-lg rounded-br-lg w-[10%] flex items-center justify-center text-white border-l-2 border-l-gray-300 bg-transparent hover:bg-gray-100 cursor-pointer p-0 transition-colors">
+
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"
+                class="pointer-events-none">
+                <path
+                    d="M480.49-390q-20.51 0-35.5-14.79-14.99-14.79-14.99-35T444.99-475q14.99-15 35.5-15 20.51 0 35.01 14.79 14.5 14.79 14.5 35T515.5-405q-14.5 15-35.01 15ZM285-404.79q-15-14.79-15-35T284.79-475q14.79-15 35-15T355-475.21q15 14.79 15 35T355.21-405q-14.79 15-35 15T285-404.79ZM639.51-390Q620-390 605-404.79q-15-14.79-15-35T605-475q15-15 34.51-15 20.51 0 35.5 14.79 14.99 14.79 14.99 35T675.01-405q-14.99 15-35.5 15ZM480.49-230q-20.51 0-35.5-15Q430-260 430-279.51q0-20.51 14.99-35.5Q459.98-330 480.49-330q20.51 0 35.01 14.99 14.5 14.99 14.5 35.5Q530-260 515.5-245q-14.5 15-35.01 15ZM285-245q-15-15-15-34.51 0-20.51 14.79-35.5 14.79-14.99 35-14.99T355-315.01q15 14.99 15 35.5Q370-260 355.21-245q-14.79 15-35 15T285-245Zm354.51 15Q620-230 605-245q-15-15-15-34.51 0-20.51 15-35.5Q620-330 639.51-330q20.51 0 35.5 14.99Q690-300.02 690-279.51 690-260 675.01-245q-14.99 15-35.5 15ZM210-34q-57.12 0-96.56-40.14Q74-114.28 74-170v-541q0-57.13 39.44-96.56Q152.88-847 210-847h15v-79h113v79h284v-79h113v79h15q57.13 0 96.56 39.44Q886-768.13 886-711v541q0 55.72-39.44 95.86Q807.13-34 750-34H210Zm0-136h540v-398H210v398Z" />
+            </svg>
+        </button>
+    </div>
+
+    <div *ngIf="isChangingMonth"
+        class="absolute grid grid-cols-4  max-h-100 max-w-100 min-w-100 p-4 rounded-lg bg-[#101828] text-[#F3F4F6]  mt-1 gap-1">
+        <div class="flex justify-center items-center min-h-20 cursor-pointer hover:bg-gray-500 rounded-sm"
+            (click)="monthSelected(0)">Jan</div>
+        <div class="flex justify-center items-center min-h-20 cursor-pointer hover:bg-gray-500 rounded-sm"
+            (click)="monthSelected(1)">Feb</div>
+        <div class="flex justify-center items-center min-h-20 cursor-pointer hover:bg-gray-500 rounded-sm"
+            (click)="monthSelected(2)">Mar</div>
+        <div class="flex justify-center items-center min-h-20 cursor-pointer hover:bg-gray-500 rounded-sm"
+            (click)="monthSelected(3)">Apr</div>
+        <div class="flex justify-center items-center min-h-20 cursor-pointer hover:bg-gray-500 rounded-sm"
+            (click)="monthSelected(4)">May</div>
+        <div class="flex justify-center items-center min-h-20 cursor-pointer hover:bg-gray-500 rounded-sm"
+            (click)="monthSelected(5)">Jun</div>
+        <div class="flex justify-center items-center min-h-20 cursor-pointer hover:bg-gray-500 rounded-sm"
+            (click)="monthSelected(6)">Jul</div>
+        <div class="flex justify-center items-center min-h-20 cursor-pointer hover:bg-gray-500 rounded-sm"
+            (click)="monthSelected(7)">Aug</div>
+        <div class="flex justify-center items-center min-h-20 cursor-pointer hover:bg-gray-500 rounded-sm"
+            (click)="monthSelected(8)">Sep</div>
+        <div class="flex justify-center items-center min-h-20 cursor-pointer hover:bg-gray-500 rounded-sm"
+            (click)="monthSelected(9)">Oct</div>
+        <div class="flex justify-center items-center min-h-20 cursor-pointer hover:bg-gray-500 rounded-sm"
+            (click)="monthSelected(10)">Nov</div>
+        <div class="flex justify-center items-center min-h-20 cursor-pointer hover:bg-gray-500 rounded-sm"
+            (click)="monthSelected(11)">Dec</div>
+    </div>
+
+    <div *ngIf="isChangingYear"
+        class="absolute grid grid-cols-4  max-h-100 max-w-100 min-w-100 p-4 rounded-lg bg-[#101828] text-[#F3F4F6]  mt-1 gap-1">
+        <div class="col-span-4 grid grid-cols-2">
+            <span class="flex items-center justify-center rounded-2xl hover:bg-gray-500 h-8 cursor-pointer"
+                (click)="previous()">
+                <div class="w-0 h-0 border-y-4 border-y-transparent border-r-8 border-r-white-600"></div>
+            </span>
+            <span class="flex items-center justify-center rounded-2xl hover:bg-gray-500 h-8 cursor-pointer"
+                (click)="next()">
+                <div class="w-0 h-0 border-y-4 border-y-transparent border-l-8 border-l-white-600"></div>
+            </span>
+        </div>
+        <ng-container *ngFor="let year of years">
+            <div class="flex justify-center items-center min-h-20 cursor-pointer hover:bg-gray-500 rounded-sm"
+                (click)="yearSelected(year)">{{year}}</div>
+
+        </ng-container>
+            
+
+    </div>
+    <div *ngIf="isCalendarOpen"
+        class="absolute grid grid-cols-7  max-h-120 max-w-100 min-w-100 p-4 rounded-lg bg-[#101828] text-[#F3F4F6]  mt-1 gap-1">
+
+        <!--Calendar,weeks-->
+        <div class="col-span-7 flex items-center justify-between mb-2 border-t-olive-50">
+            <div class="flex gap-2 text-xl font-bold px-4 items-center ">
+                <span (click)="selectingMonth()"
+                    class="cursor-pointer hover:bg-gray-600 py-1 px-2 rounded-sm">{{ Months[currentMonth] }} </span>
+                <span (click)="selectingYear()" class="cursor-pointer hover:bg-gray-600 py-1 px-2 rounded-sm">
+                    {{ currentYear }}</span>
+            </div>
+            <div class="flex gap-2 px-4">
+                <button
+                    class="w-8 h-8 rounded-full bg-gray-700 hover:bg-gray-600 flex items-center justify-center text-white"
+                    (click)="incDecMonth(-1)">&lt;</button>
+                <button
+                    class="w-8 h-8 rounded-full bg-gray-700 hover:bg-gray-600 flex items-center justify-center text-white"
+                    (click)="incDecMonth(1)">&gt;</button>
+            </div>
+        </div>
+
+        <ng-container *ngFor="let day of Days">
+            <div class="aspect-square flex items-center justify-center font-bold">{{ day }}</div>
+        </ng-container>
+
+        <ng-container *ngFor="let week of month">
+            <ng-container *ngFor="let date of week">
+                <div class="aspect-square rounded-md flex items-center justify-center " (mouseenter)="onMouseEnter(date)"
+                    (click)="onDateClick(date)" [ngClass]="{
+                                'bg-transparent cursor-default': !date,
+                                'hover:bg-red-500 hover:text-white cursor-pointer': date && !isDisabled(date),
+                                'bg-gray-700 text-white cursor-not-allowed': date && isDisabled(date),
+                                'bg-red-500 text-white hover:text-white ': checkModeAndRespondInBoolean(date),
+                                'border-2 border-red-500 text-white hover:text-white' : highlightToday && isHighlightToday(date)
+                            }">
+
+                    <span [ngClass]="{'inline-grid place-items-center w-7.5 h-7.5 rounded-full bg-red-500 text-white font-bold leading-none': date && isScheduled(date)}">
+                        {{displayDateOnly(date)}}
+                    </span>
+                </div>
+            </ng-container>
+        </ng-container>
+        <!--Calendar,weeks-->
+    </div>
+</div>

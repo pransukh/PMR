@@ -1,0 +1,46 @@
+<div #dropDownMenuContainer class="relative z-20">
+    <div class="flex rounded-lg max-h-10 min-h-12 max-w-[400px] min-w-[400px] relative border-2 border-gray-300 ">
+        <div class="w-[90%] relative">
+            <input class="peer h-full w-full px-2 outline-none font-bold text-gray-600 font-sans"
+                [value]="selectedMenuItemValue" placeholder=" " />
+            <label class="pointer-events-none absolute left-3 -top-2 bg-gray-100 px-1 text-xs text-gray-500 transition-all duration-200
+                peer-placeholder-shown:top-3
+                peer-placeholder-shown:text-sm
+                peer-focus:-top-2
+                peer-focus:text-xs">
+                Select Department
+            </label>
+        </div>
+
+        <button (click)="toggleMenuBar()"
+            class="button-style w-[10%] rounded-tr-lg rounded-br-lg flex items-center justify-center border-l-2 border-l-gray-300  bg-transparent hover:bg-[#F3F4F6] cursor-pointer p-0 transition-colors">
+            ...
+        </button>
+    </div>
+    <div *ngIf="isMenuOpen"
+        class="overflow-y-auto gap-1 no-scrollbar absolute grid grid-cols-1 rounded-lg max-h-100 min-w-full p-4 text-white bg-[#101828] mt-1">
+
+        @for(item of menuItems; track item) {
+        <div (click)="!isBlocked(item) && selecteMenuItemFunc(item)"
+            class="p-5 h-auto font-sans text-lg flex justify-between items-center rounded-lg relative" 
+            [ngClass]="{
+                        'cursor-not-allowed bg-gray-400 hover:bg-gray-400 opacity-60': isBlocked(item),
+                        'cursor-pointer hover:bg-gray-700 hover:text-gray-100': !isBlocked(item),
+                        'bg-gray-700': isSelected(item)
+                        }">
+
+            <span>{{ item }}</span>
+
+            @if(isSelected(item)) {
+                <span class="text-green-400 font-bold text-xl">
+                    ✓
+                </span>
+            }
+
+        </div>
+        }
+
+    </div>
+
+
+</div>

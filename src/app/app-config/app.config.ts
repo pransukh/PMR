@@ -5,10 +5,14 @@ import Aura from '@primeuix/themes/aura';
 import { routes } from './app.routes';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideHttpClient } from '@angular/common/http';
+import { registerLocaleData } from '@angular/common';
+import en from '@angular/common/locales/en';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+
+registerLocaleData(en);
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideAnimations(),
     provideZoneChangeDetection({
       eventCoalescing: true
     }),
@@ -23,6 +27,6 @@ export const appConfig: ApplicationConfig = {
 
     }),
     provideRouter(routes),
-    provideHttpClient()
-  ]
+    provideHttpClient(),provideAnimationsAsync()
+    ]
 };

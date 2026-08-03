@@ -20,13 +20,17 @@
     "@angular/platform-browser-dynamic": "^20.3.25",
     "@angular/router": "^20.3.25",
     "@primeuix/themes": "^2.0.3",
+    "@tailwindcss/cli": "^4.3.2",
+    "@tailwindcss/postcss": "^4.3.2",
     "date-fns": "^4.4.0",
     "keycloak-angular": "^20.1.0",
     "keycloak-js": "^26.2.4",
+    "postcss": "^8.5.19",
     "primeflex": "^4.0.0",
     "primeicons": "^7.0.0",
     "primeng": "^20.4.0",
     "rxjs": "~7.8.0",
+    "tailwindcss": "^4.3.2",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
   },
@@ -41,6 +45,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "less": "^4.2.0",
     "typescript": "~5.9.3"
   }
 }

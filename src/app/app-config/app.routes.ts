@@ -7,6 +7,9 @@ import Dashboard from '../components/dashboard/dashboard.component';
 import Appointments from '../components/appointments/appointments.component';
 import AppointmentScheduling from '../components/appointmentScheduling/appointmentScheduling.component';
 import PatientRegistration from '../components/patient/patientRegistration/patientRegistration.component';
+import Calendar from '../utils/calendar/calendar.component';
+import DropDownMenu from '../utils/dropDownMenu/dropDownMenu.component';
+import CalendarMultiDate from '../utils/calendarMultiDate/calendarMultiDate.component';
 
 export const routes: Routes = [
   {
@@ -59,6 +62,15 @@ export const routes: Routes = [
     path: 'settings',
     component: Dashboard
   },
+  {
+    path:'calendar',
+    component: Calendar
+  },
+  {
+    path:'ccd',
+    component: CalendarMultiDate
+  },
+
 
   // {
   //   path: 'patient-registration',

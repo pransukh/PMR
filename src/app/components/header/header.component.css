@@ -14,7 +14,7 @@
     display: flex;
     flex-direction: row;
     width: 100%;
-    height: auto;
+    max-height: 400px;
     padding: 20px;
     background: linear-gradient(90deg, #ffffff, #3497b9);
     justify-content: space-between;
@@ -31,6 +31,7 @@
 .profileSection {
     display: grid;
     grid-template-columns: 60px minmax(0, 1fr);
+    grid-template-rows: 50px;
     gap: 16px;
     align-items: center;
     padding: 0px 5px 0px 5px;
@@ -39,7 +40,7 @@
 
 .profileImage {
     display: flex;
-    height: 100%;
+    height: 50px;
     width: 50px;
     background-color: #4141e4;
     border-radius: 100px;
@@ -64,37 +65,16 @@
     color: white;
 }
 
-.profilePopOver {
-    display: grid;
-    grid-template-columns: 1fr;
-    height: 200px;
-    width: 500px;
-    grid-template-rows: 100px 100px;
+.username {
+    max-width: 150px;       /* Set your desired maximum width */
+    white-space: nowrap;    /* Prevents the text from wrapping to a new line */
+    overflow: hidden;       /* Hides the text that goes past the max-width */
+    text-overflow: ellipsis; /* Adds the '...' at the end */
+    
+  }
 
-    row-gap: 5px;
-}
 
-.profileImage.profilePicInPopOver {
-    height: 50px;
-    width: 50px;
-}
 
-.profilePopOverSection {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    justify-items: center;
-    align-items: center;
-    padding: 15px;
- 
-}
 
-.settingAndNotification {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    column-gap: 5px;
-    align-items: center;
-    justify-items: center;
-    font-size: 50px;
-    border-bottom: 1px solid #73B7CF;
 
-}
+

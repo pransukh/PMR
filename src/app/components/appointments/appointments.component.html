@@ -1,75 +1,2404 @@
-<div class="grid grid-nogutter">
+<!-- Header -->
 
-    <div class="col-12" style="display: flex; flex-direction: row; justify-content: space-between; height: 65px;">
-        <div class="col-6" style="display: flex; align-items: center;">
-            <h2 style="font-family: Inter, -apple-system, BlinkMacSystemFont,Segoe UI,sans-serif; font-size: 20px;">
-                Appointments</h2>
-        </div>
-        <div style="display:flex; gap:5px; align-items: center; padding: 10px;">
-        <p-button label="Schedule Appointment" severity="info" (click)="scheduleAppointment()" />
+<div class="grid grid-cols-1 md:grid-cols-2 mb-4 shrink-0 ">
+    <div class="flex justify-center md:justify-start">
+        <h1 class="text-[clamp(3rem,4vw,3rem)] font-bold tracking-tight text-gray-700 my-4">
+            Appointments
+        </h1>
     </div>
-    </div>
-
-</div>
-
-<div class="col-12" style="display: flex; flex-direction: row; gap: 15px">
-    <div class="col-12 appointment-card">
-        <div class="appointment-header">
-            <span style="font-weight: bold; font-size: 15px;">Patients List</span>
-            <!-- <span style="font-weight: bold; color: #2563EB; font-size: 15px; cursor: pointer;">View all</span> -->
-        </div>
-        <div class="appointment-list">
-
-            <div class="card">
-                <!-- <div class="mb-4 flex gap-1">
-                    <p-button type="button" icon="pi pi-chevron-left" (click)="prev()" [disabled]="isFirstPage()" text />
-                    <p-button type="button" icon="pi pi-refresh" (click)="reset()" text />
-                    <p-button type="button" icon="pi pi-chevron-right" (click)="next()" [disabled]="isLastPage()" text />
-                </div> -->
-                <p-table [value]="pagedCustomers" stripedRows [paginator]="false" [rows]="rows"
-                    [tableStyle]="{ 'min-width': '50rem' }" [first]="first" [rowsPerPageOptions]="[5, 10, 20]"
-                    [showCurrentPageReport]="true"
-                    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries">
-                    <ng-template #header>
-                        <tr>
-                            <th style="width:10%">Patient</th>
-                            <th style="width:10%">Age</th>
-                            <th style="width:10%">Date & Time</th>
-                            <th style="width:10%">Status</th>
-                            <th style="width:10%">Doctor</th>
-                        </tr>
-                    </ng-template>
-                    <ng-template #body let-customer>
-                        <tr>
-                            <td>{{ customer.name }}</td>
-                            <td>{{customer.age}}</td>
-                            <td>
-                                <p>{{customer.date}}</p>
-                                <span class="text-muted">{{customer.time}}</span>
-                            </td>
-                            <td>
-                                <p-tag *ngIf="customer.status?.toLowerCase() === 'discharged'" value="Discharged"
-                                    severity="danger">
-                                </p-tag>
-                                <p-tag *ngIf="customer.status?.toLowerCase() === 'admitted'" value="Admitted"
-                                    severity="contrast">
-                                </p-tag>
-                                <p-tag *ngIf="customer.status?.toLowerCase() === 'outpatient'" value="OutPatient"
-                                    severity="info">
-                                </p-tag>
-                            </td>
-                            <td>{{ customer.doctor }}</td>
-                        </tr>
-                    </ng-template>
-                </p-table>
+    <div class="order-1 md:order-2 flex flex-row gap-4 justify-center place-items-center md:justify-end">
+        
+        <div class="relative inline-block group">
+            <p-button
+                class="w-auto"
+                styleClass="text-[clamp(0.75rem,1.5vw,1rem)]"
+                label="New"
+                severity="primary"
+                (click)="scheduleAppointment()"
+            />
+        
+            <div
+                class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2
+                       whitespace-nowrap rounded-md bg-gray-600 px-3 py-1.5
+                       text-sm text-white shadow-lg
+                       opacity-0 invisible transition-all duration-200
+                       group-hover:visible group-hover:opacity-100">
+                Add New Appointment
+        
+                <div
+                    class="absolute top-full left-1/2  -translate-x-1/2
+                           border-4 border-transparent border-t-gray-600">
+                </div>
             </div>
         </div>
-        <div class="col-12" style="display: flex; justify-content: right;">
-            <p-paginator [first]="first" [rows]="rows" [totalRecords]="customers.length"
-                [rowsPerPageOptions]="[5,10,20,30]" [showCurrentPageReport]="true"
-                currentPageReportTemplate="Showing {first} to {last} of {totalRecords}"
-                (onPageChange)="onPageChange($event)">
-            </p-paginator>
+        
+        <div class="relative inline-block group">
+            <p-button
+                class="w-auto"
+                styleClass="text-[clamp(0.75rem,1.5vw,1rem)]"
+                label="Close"
+                severity="danger"
+            />
+        
+            <div
+                class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2
+                       whitespace-nowrap rounded-md bg-gray-600 px-3 py-1.5
+                       text-sm text-white shadow-lg
+                       opacity-0 invisible transition-all duration-200
+                       group-hover:visible group-hover:opacity-100">
+                Close this screen
+        
+                <div
+                    class="absolute left-1/2 top-full -translate-x-1/2
+                           border-4 border-transparent border-t-gray-600">
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 h-auto p-10 mb-12 rounded-2xl border-2 border-gray-300 shadow-gray-600 shadow-2xl justify-center place-items-center">
+    <div class="absolute -top-3.5 left-8 bg-white  font-semibold">
+       Appointment Search Criteria
+    </div>
+    <div class="w-100 justify-self-center">
+        <ht-calendar
+            mode="single"
+            [disablePast]="true"
+            [blockedDates]="['29','31']">
+        </ht-calendar>
+    </div>
+ 
+    <ht-dropDownMenu />
+    <ht-inputField label="Dr. Name" />
+    <ht-inputField label="Patient Name or MRN" />
+
+
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
         </div>
     </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 rounded-2xl min-h-30 py-4 px-6 bg-white/85 border-2 border-gray-300 shadow-lg">
+        <div class="flex flex-col items-start justify-start">
+            <div class="font-bold text-2xl font-sans truncate w-full text-gray-700">Sophia Martinez</div>
+            <div class="text-sm font-bold text-gray-600">Follow Up</div>
+        </div>
+        <div class="grid grid-cols-2  text-gray-500 gap-4">
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Calendar-3--Streamline-Ultimate" height="24" width="24">
+
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 3.75H2.25c-0.82843 0 -1.5 0.67157 -1.5 1.5v16.5c0 0.8284 0.67157 1.5 1.5 1.5h19.5c0.8284 0 1.5 -0.6716 1.5 -1.5V5.25c0 -0.82843 -0.6716 -1.5 -1.5 -1.5Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M0.75 9.75h22.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M6.75 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M17.25 6V0.75"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 14.25c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c-0.20711 0 -0.375 -0.1679 -0.375 -0.375s0.16789 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M5.625 19.5c0.20711 0 0.375 -0.1679 0.375 -0.375s-0.16789 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375S12.2071 13.5 12 13.5"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M12 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" d="M12 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 14.25c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c-0.2071 0 -0.375 -0.1679 -0.375 -0.375s0.1679 -0.375 0.375 -0.375"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a"
+                        d="M18.375 19.5c0.2071 0 0.375 -0.1679 0.375 -0.375s-0.1679 -0.375 -0.375 -0.375"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end">
+                Oct 24, 2026
+            </div>
+
+            <div class="text-lg justify-end flex">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    id="Time-Clock-Circle--Streamline-Ultimate" height="24" width="24">
+                    <desc>
+                        Time Clock Circle Streamline Icon: https://streamlinehq.com
+                    </desc>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round"
+                        d="M1.5 12c0 2.7848 1.10625 5.4555 3.07538 7.4246C6.54451 21.3938 9.21523 22.5 12 22.5c2.7848 0 5.4555 -1.1062 7.4246 -3.0754C21.3938 17.4555 22.5 14.7848 22.5 12c0 -2.78477 -1.1062 -5.45549 -3.0754 -7.42462C17.4555 2.60625 14.7848 1.5 12 1.5c-2.78477 0 -5.45549 1.10625 -7.42462 3.07538C2.60625 6.54451 1.5 9.21523 1.5 12Z"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="M12 12V8.25"
+                        stroke-width="1.5"></path>
+                    <path stroke="#dc0d0a" stroke-linecap="round" stroke-linejoin="round" d="m12 12 4.687 4.688"
+                        stroke-width="1.5"></path>
+                </svg>
+            </div>
+            <div class="flex justify-end ">
+                10:30 AM
+            </div>
+        </div>
+        <div class="flex col-span-2 justify-end items-end  h-12 font-sans text-gray-700 font-bold ">
+            Dr. Deepti Rathod
+        </div>
+    </div>
+
 </div>

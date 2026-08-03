@@ -9,6 +9,7 @@ import AppointmentScheduling from '../components/appointmentScheduling/appointme
 import PatientRegistration from '../components/patient/patientRegistration/patientRegistration.component';
 import Calendar from '../utils/calendar/calendar.component';
 import DropDownMenu from '../utils/dropDownMenu/dropDownMenu.component';
+import CalendarMultiDate from '../utils/calendarMultiDate/calendarMultiDate.component';
 
 export const routes: Routes = [
   {
@@ -64,6 +65,10 @@ export const routes: Routes = [
   {
     path:'calendar',
     component: Calendar
+  },
+  {
+    path:'ccd',
+    component: CalendarMultiDate
   },
 
 

@@ -1,4 +1,4 @@
-﻿import { Component } from '@angular/core';
+﻿import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Button } from "primeng/button";
@@ -6,8 +6,8 @@ import { Router } from "@angular/router";
 import InputField from '../../utils/inputField/inputField.component';
 import DropDownMenu from '../../utils/dropDownMenu/dropDownMenu.component';
 import Calendar from '../../utils/calendar/calendar.component';
-
-
+import {DATE_FORMAT} from '../../constants/DateFormats'
+import {AppointmentsService} from '../../services/appointments.service'
 
 // Simple interfaces to model the data
 interface Doctor {
@@ -26,6 +26,13 @@ interface Department {
   name: string;
   id: number;
 }
+
+export interface SearchSlotRequest {
+  date: Date,
+  department: string[],
+  doctorName: string
+}
+
 @Component({
     standalone: true,
     selector: "ht-appointmentScheduling",
@@ -33,11 +40,24 @@ interface Department {
     styleUrl: "./appointmentScheduling.component.css",
     imports: [Button,CommonModule, FormsModule, ReactiveFormsModule, InputField, Calendar,DropDownMenu]
 })
+
 class AppointmentScheduling {
 
-    backToAppointmentList(){
-        this.router.navigate(['/appointments']);
-    }
+  DATE_FORMAT = DATE_FORMAT;
+  private appointmentsService = inject(AppointmentsService);
+  appointmentSchedulingDate!: Date;
+  appointmentDepartment!: string[];
+  appointmentDoctorName!: string;
+
+  menuItems:string[] = ["HEART", "ENT", "BONE", "NECK", "LEG", "HAND", "OTHER"];
+  selectedItems:string[] = ["ENT","HAND"]
+  blockedItems:string[] = ["NECK"]
+
+  availableSlots: any;
+
+  backToAppointmentList(){
+      this.router.navigate(['/appointments']);
+  }
   // Search parameters
   searchDate: string = '';
   drNameSearch: string = '';
@@ -108,7 +128,6 @@ doctorsAvailable:Doctor[] = [
 
   // Step 1 Trigger: Triggered on input change or search button click
   searchDoctors() {
-    console.log("herererere")
     if (this.searchDate || this.drNameSearch || this.selectedDepartment) {
       // Mock API response matching the image layout grid
       this.doctors = this.doctorsAvailable.filter((doc) => {
@@ -172,6 +191,43 @@ doctorsAvailable:Doctor[] = [
     this.selectedDoctor = null;
     this.selectedSlot = null;
     this.patientForm.reset();
+  }
+
+  onDateSelected(date: Date) {
+    this.appointmentSchedulingDate = date;
+    console.log('Selected date in calendar and  parent component has it:', date);
+    this.makeApiCall()
+  }
+
+  onDepartmentSelected(department: string[]) {
+    this.appointmentDepartment = department;
+    console.log('Selected depatment in calendar and  parent component has it:', department);
+    this.makeApiCall()
+  }
+
+  onDoctorSelected(doctor: string) {
+    this.appointmentDoctorName = doctor;
+    console.log('Selected date in doctor and  parent component has it:', doctor);
+    this.makeApiCall()
+  }
+
+  makeApiCall(){
+    console.log("in api call")
+    const reqObject:SearchSlotRequest = {
+      date: this.appointmentSchedulingDate,
+      department: this.appointmentDepartment,
+      doctorName: this.appointmentDoctorName
+    }
+
+    console.log(reqObject)
+    this.appointmentsService.getAllDocOnSelectedDate(reqObject).subscribe({
+      next: (response) => {
+        this.availableSlots = response;
+      },
+      error: (err) => {
+        console.error(err);
+      }
+    });
   }
 }
 export default AppointmentScheduling;

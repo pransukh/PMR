@@ -9,6 +9,16 @@ import Calendar from '../../utils/calendar/calendar.component';
 import {DATE_FORMAT} from '../../constants/DateFormats'
 import {AppointmentsService} from '../../services/appointments.service'
 
+interface DoctorSlotResponse {
+  doctorID: number;
+  doctorName: string;
+  slots: {
+    Morning?: string[];
+    Afternoon?: string[];
+    Evening?: string[];
+  };
+}
+
 // Simple interfaces to model the data
 interface Doctor {
   id: number;
@@ -28,8 +38,8 @@ interface Department {
 }
 
 export interface SearchSlotRequest {
-  date: Date,
-  department: string[],
+  appointmentDate: Date,
+  departmentName: string,
   doctorName: string
 }
 
@@ -46,14 +56,15 @@ class AppointmentScheduling {
   DATE_FORMAT = DATE_FORMAT;
   private appointmentsService = inject(AppointmentsService);
   appointmentSchedulingDate!: Date;
-  appointmentDepartment!: string[];
-  appointmentDoctorName!: string;
+  appointmentDepartment: string[] = [""];
+  appointmentDoctorName: string = "";
 
   menuItems:string[] = ["HEART", "ENT", "BONE", "NECK", "LEG", "HAND", "OTHER"];
-  selectedItems:string[] = ["ENT","HAND"]
+  selectedItems:string[] = []
   blockedItems:string[] = ["NECK"]
 
-  availableSlots: any;
+  availableDoctors: DoctorSlotResponse[] = [];
+selectedDoctorSlotData!: DoctorSlotResponse;
 
   backToAppointmentList(){
       this.router.navigate(['/appointments']);
@@ -195,34 +206,30 @@ doctorsAvailable:Doctor[] = [
 
   onDateSelected(date: Date) {
     this.appointmentSchedulingDate = date;
-    console.log('Selected date in calendar and  parent component has it:', date);
     this.makeApiCall()
   }
 
   onDepartmentSelected(department: string[]) {
     this.appointmentDepartment = department;
-    console.log('Selected depatment in calendar and  parent component has it:', department);
     this.makeApiCall()
   }
 
   onDoctorSelected(doctor: string) {
     this.appointmentDoctorName = doctor;
-    console.log('Selected date in doctor and  parent component has it:', doctor);
     this.makeApiCall()
   }
 
   makeApiCall(){
-    console.log("in api call")
     const reqObject:SearchSlotRequest = {
-      date: this.appointmentSchedulingDate,
-      department: this.appointmentDepartment,
+      appointmentDate: this.appointmentSchedulingDate,
+      departmentName: this.appointmentDepartment[0],
       doctorName: this.appointmentDoctorName
     }
 
-    console.log(reqObject)
     this.appointmentsService.getAllDocOnSelectedDate(reqObject).subscribe({
       next: (response) => {
-        this.availableSlots = response;
+        this.availableDoctors = response.data;
+        console.log("response,", this.availableDoctors);
       },
       error: (err) => {
         console.error(err);

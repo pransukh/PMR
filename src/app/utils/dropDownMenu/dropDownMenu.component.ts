@@ -34,7 +34,6 @@ class DropDownMenu {
   }
 
   ngOnInit() {
-    this.isMultiSelect = true;
     if(this.selectedItems.length>0){
       this.selectedMenuItemValue = this.selectedItems.join(", ");
       this.currentSelection.push(...this.selectedItems)

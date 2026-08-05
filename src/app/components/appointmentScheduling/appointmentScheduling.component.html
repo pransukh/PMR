@@ -11,47 +11,14 @@
       <ht-calendar mode="single" [disablePast]="true" [dateFormat] = "DATE_FORMAT.DD_MMM_YYYY" (dateSelected)="onDateSelected($event)"></ht-calendar>
     </div>
 
-    <ht-dropDownMenu [menuItems]="menuItems" [selectedItems]="selectedItems" [blockedItems]="blockedItems" (optionsSelected) = "onDepartmentSelected($event)" />
+    <ht-dropDownMenu [menuItems]="menuItems" [selectedItems]="selectedItems" [blockedItems]="blockedItems" (isMultiSelect)=false (optionsSelected) = "onDepartmentSelected($event)" />
     <ht-inputField label="Dr. Name" (emitInputValue)="onDoctorSelected($event)"></ht-inputField>
   </div>
 </div>
-<div class="my-4 p-4 bg-white rounded shadow-md search-slot-container">
-
-  
-  <div class="grid grid-cols-12 gap-4 mb-4">
-    <div class="col-span-12 md:col-span-4 p-2">
-      <input type="date" [(ngModel)]="searchDate" (change)="searchDoctors()"
-        class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-        placeholder="Date">
-    </div>
-    <div class="col-span-12 md:col-span-4 p-2">
-      <select [disabled]="searchDate == ''" [(ngModel)]="selectedDepartment" (change)="searchDoctors()"
-        class="w-full p-2 border border-gray-300 rounded bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-        <option [ngValue]="null" selected>Select Department</option>
-        @for (dept of departments; track dept.id) {
-        <option [ngValue]="dept">{{ dept.name }}</option>
-        }
-      </select>
-    </div>
-    <div class="col-span-12 md:col-span-4 p-2">
-      <input type="text" [(ngModel)]="drNameSearch" (input)="searchDoctors()"
-        class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-        placeholder="Dr. Name" [disabled]="searchDate == ''">
-    </div>
-  </div>
-
-  @if (doctors.length > 0) {
+<div  class="my-4 p-4 bg-white rounded shadow-md search-slot-container">
+  @if (availableDoctors.length > 0) {
   <div class="col-span-12 border border-gray-300 rounded p-3 mb-4 bg-white">
     <h3 class="mt-0 text-gray-500 font-medium text-sm">Available Doctors</h3>
-    <div class="flex flex-wrap gap-3">
-      @for (doc of doctors; track doc.id) {
-      <div (click)="selectDoctor(doc)" [class.border-blue-600]="selectedDoctor?.id === doc.id"
-        class="cursor-pointer border border-gray-300 rounded p-2 flex flex-col items-center justify-center text-center hover:bg-gray-100 transition-all w-[100px] h-[100px]">
-        <img [src]="doc.image" alt="Dr" class="rounded mb-1 w-[60px] h-[60px]">
-        <span class="text-xs font-semibold truncate max-w-full block">{{ doc.name }}</span>
-      </div>
-      }
-    </div>
   </div>
   }
 

@@ -17,133 +17,138 @@
 </div>
 <div  class="my-4 p-4 bg-white rounded shadow-md search-slot-container">
   @if (availableDoctors.length > 0) {
-  <div class="col-span-12 border border-gray-300 rounded p-3 mb-4 bg-white">
-    <h3 class="mt-0 text-gray-500 font-medium text-sm">Available Doctors</h3>
+  <div class="col-span-12 border border-gray-300 rounded p-3 mb-4 bg-linear-to-b from-[#D4E6F7] to-[#A9CBEF]">
+    <h3 class="mt-0 text-gray-500 font-medium text-sm mb-3 search-slot-title">Available Doctors</h3>
+    <div class="grid grid-cols-5 gap-5">
+    @for (doc of availableDoctors; track doc.doctorID) {
+        <!-- <img src={{doc.imageURI}} alt={{doc.doctorName}} class="bg-gray-300 w-full h-60 object-center p-3 rounded-lg shadow-md transition-all duration-300 ease-in-out hover:scale-75 hover:shadow-xl hover:cursor-pointer"> -->
+        <div class="max-w-md rounded overflow-hidden shadow-lg flex flex-col justify-center items-center transition-all duration-300 ease-in-out hover:scale-90 hover:shadow-2xl hover:cursor-pointer bg-[#A3C5EA]" 
+        (click)="selectDoctor(doc); handleButtonClick(targetDiv);" 
+        [class]="doc.doctorID === selectedDoctor?.doctorID ? 'scale-90 border-2 border-gray-700' : ''">
+          <img class="w-[50%] h-[50%] object-fill rounded-full" src={{doc.imageURI}} alt="Sunset in the mountains">
+          <div class="px-6 py-4">
+            <div class="font-bold text-lg text-gray-700">{{doc.doctorName}}</div>
+          </div>
+        </div>
+      }
+    </div>
   </div>
   }
-
+<div #targetDiv [class.visible]="showBottomDiv">
   @if (selectedDoctor) {
-  <div class="col-span-12 rounded p-4 mb-4 bg-gradient-to-b from-[#D4E6F7] to-[#A9CBEF]">
+  <div class="col-span-12 rounded p-4 mb-4 bg-linear-to-b from-[#D4E6F7] to-[#A9CBEF]">
     <div class="grid grid-cols-12 gap-4 text-center font-medium mb-3">
-      <div class="col-span-4 bg-white rounded p-2 border border-gray-300">{{ selectedDoctor.name }}</div>
-      <div class="col-span-4 bg-white rounded p-2 border border-gray-300">{{ searchDate | date: 'dd-MMM-yyyy' }}</div>
-      <div class="col-span-4 bg-white rounded p-2 border border-gray-300">{{ getWeekdayName(searchDate) }}</div>
+      <div class="col-span-4 bg-white rounded p-2 border border-gray-300">{{ selectedDoctor.doctorName }}</div>
+      <div class="col-span-4 bg-white rounded p-2 border border-gray-300">{{ appointmentSchedulingDate | date: 'dd-MMM-yyyy' }}</div>
+      <!-- <div class="col-span-4 bg-white rounded p-2 border border-gray-300">{{ getWeekdayName(searchDate) }}</div> -->
     </div>
 
     <div class="grid grid-cols-12 gap-4">
+      @for(slot of Object.entries(selectedDoctor.slots); track $index){
       <div class="col-span-12 md:col-span-4 p-2">
         <div class="bg-white rounded p-3 shadow-sm text-center h-full">
-          <span class="block text-gray-700 font-medium mb-3">Morning</span>
+          <span class="block text-gray-700 font-medium mb-3">{{ slot[0] }}</span>
           <div class="grid grid-cols-12 gap-2 shadow-lg p-2 rounded">
-            @for (slot of morningSlots; track slot.time) {
+            @for (slot of slot[1]; track $index) {
             <div class="col-span-6 p-1">
-              <button (click)="selectSlot(slot)" [class.bg-red-600]="slot.status === 'booked'"
-                [class.text-white]="slot.status === 'booked' || selectedSlot === slot.time"
-                [class.bg-blue-100]="slot.status === 'available' && selectedSlot !== slot.time"
-                [class.bg-blue-600]="selectedSlot === slot.time"
-                class="w-full rounded border-none p-2 font-medium cursor-pointer text-xs transition-colors py-3">
-                {{ slot.time }}
+              <button (click)="selectSlot(slot); handleButtonClick(paitentDiv);" [class]="slot==selectedSlot?'bg-red-600 text-white':''"
+                class="w-full bg-blue-100 rounded border-none p-2 font-medium cursor-pointer text-sm transition-colors py-3">
+                {{ slot }}
               </button>
             </div>
             }
           </div>
         </div>
       </div>
-
-      <div class="col-span-12 md:col-span-4 p-2">
-        <div class="bg-white rounded p-3 shadow-sm text-center h-full">
-          <span class="block text-gray-700 font-medium mb-3">After Noon</span>
-          <div class="grid grid-cols-12 gap-2 shadow-lg p-2 rounded">
-            @for (slot of afternoonSlots; track slot.time) {
-            <div class="col-span-6 p-1">
-              <button (click)="selectSlot(slot)" [class.bg-red-600]="slot.status === 'booked'"
-                [class.text-white]="slot.status === 'booked' || selectedSlot === slot.time"
-                [class.bg-blue-100]="slot.status === 'available' && selectedSlot !== slot.time"
-                [class.bg-blue-600]="selectedSlot === slot.time"
-                class="w-full rounded border-none p-2 font-medium cursor-pointer text-xs transition-colors py-3">
-                {{ slot.time }}
-              </button>
-            </div>
-            }
-          </div>
-        </div>
-      </div>
-
-      <div class="col-span-12 md:col-span-4 p-2">
-        <div class="bg-white rounded p-3 shadow-sm text-center h-full">
-          <span class="block text-gray-700 font-medium mb-3">Evening</span>
-          <div class="grid grid-cols-12 gap-2 shadow-lg p-2 rounded">
-            @for (slot of eveningSlots; track slot.time) {
-            <div class="col-span-6 p-1">
-              <button (click)="selectSlot(slot)" [class.bg-red-600]="slot.status === 'booked'"
-                [class.text-white]="slot.status === 'booked' || selectedSlot === slot.time"
-                [class.bg-blue-100]="slot.status === 'available' && selectedSlot !== slot.time"
-                [class.bg-blue-600]="selectedSlot === slot.time"
-                class="w-full rounded border-none p-2 font-medium cursor-pointer text-xs transition-colors py-3">
-                {{ slot.time }}
-              </button>
-            </div>
-            }
-          </div>
-        </div>
-      </div>
+      }
     </div>
   </div>
   }
-
+</div>
+<div #paitentDiv [class.visible]="showBottomDiv">
   @if (selectedSlot) {
   <form [formGroup]="patientForm" class="col-span-12 rounded p-4 bg-[#A3C5EA]" (ngSubmit)="onSubmit()">
 
-    <h3 class="text-gray-900 font-medium mt-0 mb-3">Patient Information</h3>
+    <h3 class="text-gray-900 font-medium mt-0 mb-3">Patient Information : <span class="text-md text-gray-700">({{selectedSlot}})</span></h3>
     <div class="grid grid-cols-12 gap-4 mb-4">
       <div class="col-span-12 md:col-span-4 p-2">
-        <input type="text" formControlName="firstName"
-          class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="First Name">
+        <ht-inputField (emitInputValue)="patientForm.controls['firstName'].setValue($event)" label="First Name"></ht-inputField>
+        @if (patientForm.get('firstName')?.invalid && patientForm.get('firstName')?.touched) {
+          <p class="text-red-600 text-sm font-semibold mt-1">
+            @if (patientForm.get('firstName')?.hasError('required')) {
+              First Name is required.
+            }
+          </p>
+        }
       </div>
       <div class="col-span-12 md:col-span-4 p-2">
-        <input type="text" formControlName="middleName"
-          class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="Middle Name">
+        <ht-inputField (emitInputValue)="patientForm.controls['middleName'].setValue($event)" label="Middle Name"></ht-inputField>
       </div>
       <div class="col-span-12 md:col-span-4 p-2">
-        <input type="text" formControlName="lastName"
-          class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="Last Name">
+        <ht-inputField (emitInputValue)="patientForm.controls['lastName'].setValue($event)" label="Last Name"></ht-inputField>
+        @if (patientForm.get('lastName')?.invalid && patientForm.get('lastName')?.touched) {
+          <p class="text-red-600 text-sm font-semibold mt-1">
+            @if (patientForm.get('lastName')?.hasError('required')) {
+              Last Name is required.
+            }
+          </p>
+        }
       </div>
       <div class="col-span-12 md:col-span-4 p-2">
-        <input type="text" formControlName="primaryPhone"
-          class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="Primary Phone">
+        <ht-inputField (emitInputValue)="patientForm.controls['primaryPhone'].setValue($event)" label="Primary Phone"></ht-inputField>
+        @if (patientForm.get('primaryPhone')?.invalid && patientForm.get('primaryPhone')?.touched) {
+          <p class="text-red-600 text-sm font-semibold mt-1">
+            @if (patientForm.get('primaryPhone')?.hasError('required')) {
+              Phone is required.
+            } @else if(patientForm.get('primaryPhone')?.hasError('pattern')){
+              Must be exactly 10 digits and contain only numbers.
+            }
+          </p>
+        }
       </div>
       <div class="col-span-12 md:col-span-4 p-2">
-        <input type="text" formControlName="secondaryPhone"
-          class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="Secondary Phone">
+        <ht-inputField (emitInputValue)="patientForm.controls['secondaryPhone'].setValue($event)" label="Secondary Phone"></ht-inputField>
       </div>
       <div class="col-span-12 md:col-span-4 p-2">
-        <input type="email" formControlName="email"
-          class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="Email">
+        <ht-inputField type="email" (emitInputValue)="patientForm.controls['email'].setValue($event)" label="Email"></ht-inputField>
+        @if (patientForm.get('email')?.invalid && patientForm.get('email')?.touched) {
+          <p class="text-red-600 text-sm font-semibold mt-1">
+            @if (patientForm.get('email')?.hasError('required')) {
+              Email is required.
+            } @else if(patientForm.get('email')?.hasError('pattern')){
+              Valid email is required
+            }
+          </p>
+        }
       </div>
     </div>
 
     <h3 class="text-gray-900 font-medium mt-0 mb-3">Emergency Contact Information</h3>
     <div class="grid grid-cols-12 gap-4 mb-4">
       <div class="col-span-12 md:col-span-4 p-2">
-        <input type="text" formControlName="emergencyContactName"
-          class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="Emergency Contact Name">
+        <ht-inputField (emitInputValue)="patientForm.controls['emergencyContactName'].setValue($event)" label="Emergency Contact Name"></ht-inputField>
+        @if (patientForm.get('emergencyContactName')?.invalid && patientForm.get('emergencyContactName')?.touched) {
+          <p class="text-red-600 text-sm font-semibold mt-1">
+            @if (patientForm.get('emergencyContactName')?.hasError('required')) {
+              Emergency Contact Name is required.
+            }
+          </p>
+        }
       </div>
       <div class="col-span-12 md:col-span-4 p-2">
-        <input type="text" formControlName="emergencyPhone"
-          class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="Emergency Phone">
+        <ht-inputField (emitInputValue)="patientForm.controls['emergencyPhone'].setValue($event)" label="Emergency Phone"></ht-inputField>
+        @if (patientForm.get('emergencyPhone')?.invalid && patientForm.get('emergencyPhone')?.touched) {
+          <p class="text-red-600 text-sm font-semibold mt-1">
+            @if (patientForm.get('emergencyPhone')?.hasError('required')) {
+              Emergency Phone is required.
+            } @else if(patientForm.get('emergencyPhone')?.hasError('pattern')){
+              Must be exactly 10 digits and contain only numbers.
+            }
+          </p>
+        }
       </div>
       <div class="col-span-12 md:col-span-4 p-2">
-        <input type="text" formControlName="emergency2ndPhone"
-          class="w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="Emergency 2nd Phone">
+        <ht-inputField (emitInputValue)="patientForm.controls['emergency2ndPhone'].setValue($event)" label="Emergency 2nd Phone"></ht-inputField>
       </div>
     </div>
 
@@ -158,10 +163,19 @@
     <div class="flex justify-end gap-3 mt-3">
       <button type="button" (click)="onCancel()"
         class="bg-white text-gray-700 border border-gray-300 rounded px-4 py-2 font-medium cursor-pointer hover:bg-gray-100 transition-colors">Cancel</button>
-      <button type="submit"
-        class="bg-blue-600 text-white border-none rounded px-4 py-2 font-medium cursor-pointer hover:bg-blue-700 transition-colors">OK</button>
+        @if(isSubmitting){
+          <button type="button" 
+            class="bg-blue-600 text-white border-none rounded px-4 py-2 font-medium cursor-pointer hover:bg-blue-700 transition-colors">
+            Saving...
+          </button>}@else{
+          <button type="submit" 
+            class="bg-blue-600 text-white border-none rounded px-4 py-2 font-medium cursor-pointer hover:bg-blue-700 transition-colors">
+            Save
+          </button>
+        } 
     </div>
 
   </form>
   }
+  </div>
 </div>

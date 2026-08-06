@@ -12,6 +12,7 @@ import {AppointmentsService} from '../../services/appointments.service'
 interface DoctorSlotResponse {
   doctorID: number;
   doctorName: string;
+  imageURI:string;
   slots: {
     Morning?: string[];
     Afternoon?: string[];
@@ -58,7 +59,7 @@ class AppointmentScheduling {
   appointmentSchedulingDate!: Date;
   appointmentDepartment: string[] = [""];
   appointmentDoctorName: string = "";
-
+  protected readonly Object = Object; 
   menuItems:string[] = ["HEART", "ENT", "BONE", "NECK", "LEG", "HAND", "OTHER"];
   selectedItems:string[] = []
   blockedItems:string[] = ["NECK"]
@@ -76,7 +77,7 @@ selectedDoctorSlotData!: DoctorSlotResponse;
 
   // Data arrays
   doctors: Doctor[] = [];
-  selectedDoctor: Doctor | null = null;
+  selectedDoctor: DoctorSlotResponse | null = null;
   selectedSlot: string | null = null;
 selectedDepartment: Department | null = null;
   // Form group for patient details
@@ -121,11 +122,11 @@ doctorsAvailable:Doctor[] = [
       firstName: ['', Validators.required],
       middleName: [''],
       lastName: ['', Validators.required],
-      primaryPhone: ['', Validators.required],
+      primaryPhone: ['', [Validators.required,Validators.pattern('^[0-9]{10}$')]],
       secondaryPhone: [''],
-      email: ['', [Validators.required, Validators.email]],
+      email: ['', [Validators.required, Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)]],
       emergencyContactName: ['', Validators.required],
-      emergencyPhone: ['', Validators.required],
+      emergencyPhone: ['', [Validators.required,Validators.pattern('^[0-9]{10}$')]],
       emergency2ndPhone: [''],
       description: ['']
     });
@@ -170,31 +171,47 @@ doctorsAvailable:Doctor[] = [
   }
 
   // Step 2 Selection
-  selectDoctor(doctor: Doctor) {
+  selectDoctor(doctor: DoctorSlotResponse) {
     this.selectedDoctor = doctor;
     this.selectedSlot = null; // Reset slot if doctor changes
   }
 
   // Step 3 Selection
-  selectSlot(slot: TimeSlot) {
+  selectSlot(slot:any) {
     if (slot.status === 'booked') return;
-    this.selectedSlot = slot.time;
+    this.selectedSlot = slot;
   }
 
+  
+isSubmitting = false;
   // Submit Action
   onSubmit() {
+    if (this.isSubmitting) return;
+
+    // 1. Instantly lights up all @if (...touched) conditions across the entire form
+    this.patientForm.markAllAsTouched(); 
+
+    // 2. Safely check the absolute state of the form
+    if (this.patientForm.invalid) {
+      return; 
+    }
+    
+    this.isSubmitting = true;
+
     if (this.patientForm.valid) {
       const payload = {
-        date: this.searchDate,
-        doctor: this.selectedDoctor,
+        date: this.appointmentSchedulingDate,
+        doctor: this.selectedDoctor?.doctorID,
         slot: this.selectedSlot,
         patientDetails: this.patientForm.value
       };
       console.log('Booking Confirmed Payload:', payload);
+      this.selectedDoctor = null;
+      this.selectedSlot = null;
+      this.isSubmitting = false;
+      this.patientForm.reset();
       // Call your HTTP Service here
-    } else {
-      this.patientForm.markAllAsTouched();
-    }
+    } 
   }
 
   onCancel() {
@@ -206,6 +223,8 @@ doctorsAvailable:Doctor[] = [
 
   onDateSelected(date: Date) {
     this.appointmentSchedulingDate = date;
+    this.selectedDoctor = null;
+    this.selectedSlot = null;
     this.makeApiCall()
   }
 
@@ -220,21 +239,126 @@ doctorsAvailable:Doctor[] = [
   }
 
   makeApiCall(){
-    const reqObject:SearchSlotRequest = {
-      appointmentDate: this.appointmentSchedulingDate,
-      departmentName: this.appointmentDepartment[0],
-      doctorName: this.appointmentDoctorName
-    }
+    // const reqObject:SearchSlotRequest = {
+    //   appointmentDate: this.appointmentSchedulingDate,
+    //   departmentName: this.appointmentDepartment[0],
+    //   doctorName: this.appointmentDoctorName
+    // }
 
-    this.appointmentsService.getAllDocOnSelectedDate(reqObject).subscribe({
-      next: (response) => {
-        this.availableDoctors = response.data;
-        console.log("response,", this.availableDoctors);
-      },
-      error: (err) => {
-        console.error(err);
-      }
-    });
+    // this.appointmentsService.getAllDocOnSelectedDate(reqObject).subscribe({
+    //   next: (response) => {
+    //     this.availableDoctors = response.data;
+    //     console.log("response,", this.availableDoctors);
+    //   },
+    //   error: (err) => {
+    //     console.error(err);
+    //   }
+    // });
+    this.availableDoctors =  [
+        {
+          "doctorID": 1,
+          "doctorName": "Jagdeep",
+          "imageURI":"/doctors/2.jpg",
+          "slots": {
+              "Morning": [
+                  "08:00-09:00",
+                  "09:00-10:00"
+              ],
+              "Afternoon": [
+                  "14:00-15:00"
+              ],
+              "Evening": [
+                  "16:00-17:00",
+                  "17:00-18:00"
+              ]
+          }
+        },
+        {
+          "doctorID": 2,
+          "doctorName": "Ashima",
+          "imageURI":"/doctors/8.jpg",
+          "slots": {
+              "Morning": [
+                  "09:00-09:30",
+                  "09:30-10:00",
+                  "10:00-10:30",
+                  "10:30-11:00"
+              ],
+              "Afternoon": [
+                  "12:00-12:30"
+              ]
+          }
+        },
+        {
+          "doctorID": 3,
+          "doctorName": "Jai Dev",
+          "imageURI":"/doctors/4.jpg",
+          "slots": {
+              "Morning": [
+                  "10:00-10:30",
+                  "10:30-11:00"
+              ],
+              "Afternoon": [
+                  "12:00-12:30"
+              ]
+          }
+        },
+        {
+          "doctorID": 9,
+          "doctorName": "Dr. Sneha Reddy",
+          "imageURI":"/doctors/7.jpg",
+          "slots": {
+            "Morning": [
+                  "08:30-09:00",
+                  "09:00-09:30",
+                  "09:30-10:00",
+                  "10:00-10:30",
+                  "10:30-11:00"
+              ],
+              "Afternoon": [
+                  "02:00-02:30",
+                  "02:30-03:00",
+                  "03:00-03:30",
+                  "03:30-04:00"
+              ]             
+          }
+        },
+        {
+          "doctorID": 10,
+          "doctorName": "Dr. Neha",
+          "imageURI":"/doctors/3.jpg",
+          "slots": {
+            "Morning": [
+                  "08:30-09:00",
+                  "09:00-09:30",
+                  "09:30-10:00",
+                  "10:00-10:30",
+                  "10:30-11:00"
+              ],
+              "Afternoon": [
+                  "02:00-02:30",
+                  "02:30-03:00",
+                  "03:00-03:30",
+                  "03:30-04:00"
+              ]
+          }
+        }
+    ]
+  }
+
+  showBottomDiv = false; // Example trigger variable
+
+  handleButtonClick(element: HTMLElement): void {
+    // 1. Perform your other task first (e.g. reveal content or switch a flag)
+    this.showBottomDiv = true;
+
+    // 2. Delay the scroll so the browser calculates the new layout positions first
+    setTimeout(() => {
+      element.scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'start' 
+      });
+    }, 0); // A 0ms timeout is enough to defer execution until the next loop
   }
 }
 export default AppointmentScheduling;

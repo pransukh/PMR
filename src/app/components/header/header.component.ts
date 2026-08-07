@@ -4,13 +4,14 @@ import { DividerModule } from 'primeng/divider';
 import { SidebarToggleService } from "../../services/sidebarToggle.service";
 import { AvatarModule } from 'primeng/avatar';
 import { BadgeModule } from 'primeng/badge';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
     standalone: true,
     selector: "ht-app-header",
     templateUrl: "./header.component.html",
     styleUrl: "./header.component.css",
-    imports: [Button, DividerModule, AvatarModule, BadgeModule]
+    imports: [Button, DividerModule, AvatarModule, BadgeModule,RouterLink, RouterOutlet]
 })
 
 

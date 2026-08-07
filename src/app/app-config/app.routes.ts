@@ -10,6 +10,7 @@ import PatientRegistration from '../components/patient/patientRegistration/patie
 import Calendar from '../utils/calendar/calendar.component';
 import DropDownMenu from '../utils/dropDownMenu/dropDownMenu.component';
 import CalendarMultiDate from '../utils/calendarMultiDate/calendarMultiDate.component';
+import ProfileSetting from '../components/profile/profileSetting/profileSetting.component';
 
 export const routes: Routes = [
   {
@@ -21,6 +22,10 @@ export const routes: Routes = [
     path: 'profile',
     component: ProfileComponent,
     canActivate: [AuthGuard]
+  },
+  {
+    path: 'profile/setting',
+    component: ProfileSetting,
   },
   {
     path: 'patients',

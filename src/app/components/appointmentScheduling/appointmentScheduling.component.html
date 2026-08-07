@@ -47,7 +47,11 @@
       @for(slot of Object.entries(selectedDoctor.slots); track $index){
       <div class="col-span-12 md:col-span-4 p-2">
         <div class="bg-white rounded p-3 shadow-sm text-center h-full">
-          <span class="block text-gray-700 font-medium mb-3">{{ slot[0] }}</span>
+          <span class="block text-gray-700 font-medium mb-3">
+            @if(slot[0].toLowerCase()==='morning'){<i class="pi pi-sun text-amber-500 font-medium mr-1"></i>} 
+            @if(slot[0].toLowerCase()==='afternoon'){<i class="pi pi-clock text-orange-600 font-medium mr-1"></i>} 
+            @if(slot[0].toLowerCase()==='evening'){<i class="pi pi-moon text-indigo-400 font-medium mr-1"></i>}             
+            {{ slot[0] }}</span>
           <div class="grid grid-cols-12 gap-2 shadow-lg p-2 rounded">
             @for (slot of slot[1]; track $index) {
             <div class="col-span-6 p-1">

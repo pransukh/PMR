@@ -110,11 +110,11 @@ departments: Department[] = [
     { time: '07-08', status: 'available' }
   ];
 doctorsAvailable:Doctor[] = [
-            { id: 1,name: 'Dr. Sam', departmentId:1,image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8CVWhfoRsUH0fnBEp9SIvpuF-lhbX_tMiAPbCH-ldyQ&s=10",date:"2026-07-17"},
-            { id: 2,name: 'Dr. Sheetal', departmentId:2,image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSi-tzBJ3dm94MnYVJ1SaVbABDo2d9Aps3hwuIHDxbA8Q&s=10",date:"2026-07-17"},
-            { id: 3,name: 'Dr. Jyoti', departmentId:3,image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSi-tzBJ3dm94MnYVJ1SaVbABDo2d9Aps3hwuIHDxbA8Q&s=10",date:"2026-07-18"},
-            { id: 4,name: 'Dr. Rome', departmentId:4,image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8CVWhfoRsUH0fnBEp9SIvpuF-lhbX_tMiAPbCH-ldyQ&s=10",date:"2026-07-16"},
-            { id: 5,name: 'Dr. Viney', departmentId:5,image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8CVWhfoRsUH0fnBEp9SIvpuF-lhbX_tMiAPbCH-ldyQ&s=10",date:"2026-07-16"},
+            { id: 1,name: 'Dr. Sam', departmentId:1,image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8CVWhfoRsUH0fnBEp9SIvpuF-lhbX_tMiAPbCH-ldyQ&s=10",date:"2026-10-20"},
+            { id: 2,name: 'Dr. Sheetal', departmentId:2,image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSi-tzBJ3dm94MnYVJ1SaVbABDo2d9Aps3hwuIHDxbA8Q&s=10",date:"2026-10-20"},
+            { id: 3,name: 'Dr. Jyoti', departmentId:3,image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSi-tzBJ3dm94MnYVJ1SaVbABDo2d9Aps3hwuIHDxbA8Q&s=10",date:"2026-10-20"},
+            { id: 4,name: 'Dr. Rome', departmentId:4,image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8CVWhfoRsUH0fnBEp9SIvpuF-lhbX_tMiAPbCH-ldyQ&s=10",date:"2026-10-20"},
+            { id: 5,name: 'Dr. Viney', departmentId:5,image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8CVWhfoRsUH0fnBEp9SIvpuF-lhbX_tMiAPbCH-ldyQ&s=10",date:"2026-10-20"},
         ];
   constructor(private router: Router,private fb: FormBuilder) {
     this.patientForm = this.fb.group({

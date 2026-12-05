@@ -5,6 +5,16 @@ import { MaritalStatus } from "./MaritalStatus";
 import { Relation } from "./Relation";
 import { Ward } from "./Wards";
 
+export const APPOINTMENT_DEPARTMENTS = [
+    'HEART',
+    'ENT',
+    'BONE',
+    'NECK',
+    'LEG',
+    'HAND',
+    'OTHER',
+] as const;
+
 export interface SelectOption<T = any> {
     label: string;
     value: T;

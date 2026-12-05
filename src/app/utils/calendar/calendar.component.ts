@@ -24,8 +24,8 @@ class Calendar {
   @Input() disableFuture!: boolean;
 
   @Input() mode: 'single' | 'range' | 'multiple' = 'single';
-  @Input() blockedDates!: string[];
-  @Input() dateFormat!: DATE_FORMAT;
+  @Input() blockedDates: string[] = [];
+  @Input() dateFormat: DATE_FORMAT = DATE_FORMAT.DD_MM_YYYY;
 
   @Output() dateSelected = new EventEmitter<Date>();
 
@@ -34,7 +34,7 @@ class Calendar {
     this.highlightToday = true;
     let today = new Date();
     this.dateInputField = formatDate(today, this.dateFormat)
-    this.dateSelected.emit(this.dateInputField)
+    this.dateSelected.emit(today)
     this.makeCalendar()
   }
 
@@ -75,7 +75,7 @@ class Calendar {
   Days = DAY_3_CHAR_NAME
   Months = MONTH_FULL_NAME;
 
-  years = Array.from({ length: 16 }, (_, i) => 2026 + i);
+  years = Array.from({ length: 16 }, (_, i) => new Date().getFullYear() + i);
 
   month: any[][] = [];
   currentMonth!: number;
@@ -184,7 +184,7 @@ class Calendar {
       this.array = [];
       this.formatDateForUi(this.arrayForUi);
       this.toggleCalendar();
-      this.dateSelected.emit(date);
+      this.dateSelected.emit(parseDate(date, this.dateFormat));
     }
 
     if (this.mode === 'range') {
@@ -280,11 +280,13 @@ class Calendar {
   }
 
   previous() {
-    this.years = Array.from({ length: 16 }, (_, i) => this.years[0] - i);
+    const firstYear = this.years[0] ?? new Date().getFullYear();
+    this.years = Array.from({ length: 16 }, (_, i) => firstYear - 16 + i);
   }
 
   next() {
-    this.years = Array.from({ length: 16 }, (_, i) => this.years[0] + i);
+    const firstYear = this.years[0] ?? new Date().getFullYear();
+    this.years = Array.from({ length: 16 }, (_, i) => firstYear + 16 + i);
 
   }
 

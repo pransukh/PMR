@@ -16,10 +16,10 @@ class DropDownMenu {
   options: any = []
   currentSelection: string[] = [];
 
-  @Input() menuItems!: string[];
-  @Input() blockedItems!: string[];
-  @Input() selectedItems!: string[];
-  @Input() isMultiSelect!: boolean;
+  @Input() menuItems: string[] = [];
+  @Input() blockedItems: string[] = [];
+  @Input() selectedItems: string[] = [];
+  @Input() isMultiSelect = false;
 
   @Output() optionsSelected = new EventEmitter<string[]>();
 

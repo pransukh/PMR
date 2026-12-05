@@ -57,21 +57,22 @@
 
     </div>
 </div>
-<div class="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 h-auto p-10 mb-12 rounded-2xl border-2 border-gray-300 shadow-gray-600 shadow-2xl justify-center place-items-center">
+<div class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 h-auto p-6 sm:p-8 mb-12 rounded-2xl border-2 border-gray-300 shadow-gray-600 shadow-2xl place-items-center">
     <div class="absolute -top-3.5 left-8 bg-white  font-semibold">
        Appointment Search Criteria
     </div>
-    <div class="w-100 justify-self-center">
+    <div class="w-full min-w-0">
         <ht-calendar
+            class="block w-full max-w-[400px]"
             mode="single"
             [disablePast]="true"
             [blockedDates]="['29','31']">
         </ht-calendar>
     </div>
  
-    <ht-dropDownMenu />
-    <ht-inputField label="Dr. Name" />
-    <ht-inputField label="Patient Name or MRN" />
+    <ht-dropDownMenu class="block w-full min-w-0" [menuItems]="departmentOptions" />
+    <ht-inputField class="block w-full min-w-0" label="Dr. Name" />
+    <ht-inputField class="block w-full min-w-0" label="Patient Name or MRN" />
 
 
 </div>

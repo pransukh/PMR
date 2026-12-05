@@ -9,6 +9,7 @@ import { Router } from "@angular/router";
 import Calendar from "../../utils/calendar/calendar.component";
 import DropDownMenu from "../../utils/dropDownMenu/dropDownMenu.component";
 import InputField from "../../utils/inputField/inputField.component";
+import { APPOINTMENT_DEPARTMENTS } from "../../constants/ReuseableOptionList";
 
 interface Customer {
     name: string;
@@ -29,6 +30,7 @@ interface Customer {
 
 class Appointments {
     constructor(private router: Router) { }
+    departmentOptions: string[] = [...APPOINTMENT_DEPARTMENTS];
     showCards = true;
     showDetails = false;
 

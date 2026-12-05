@@ -7,6 +7,7 @@ import InputField from '../../utils/inputField/inputField.component';
 import DropDownMenu from '../../utils/dropDownMenu/dropDownMenu.component';
 import Calendar from '../../utils/calendar/calendar.component';
 import {DATE_FORMAT} from '../../constants/DateFormats'
+import { APPOINTMENT_DEPARTMENTS } from '../../constants/ReuseableOptionList'
 import {AppointmentsService} from '../../services/appointments.service'
 
 interface DoctorSlotResponse {
@@ -59,7 +60,7 @@ class AppointmentScheduling {
   appointmentDepartment: string[] = [""];
   appointmentDoctorName: string = "";
 
-  menuItems:string[] = ["HEART", "ENT", "BONE", "NECK", "LEG", "HAND", "OTHER"];
+  menuItems: string[] = [...APPOINTMENT_DEPARTMENTS];
   selectedItems:string[] = []
   blockedItems:string[] = ["NECK"]
 

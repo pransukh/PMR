@@ -7,9 +7,9 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test_watch": "ng test",
-	"test_once": "npm test -- --watch=false",
-	"test_headles": "npm test -- --browsers=ChromeHeadless",
-	"test_blind_headles": "npm test -- --watch=false --browsers=ChromeHeadless"
+	"test_watch_headless": "ng test --browsers=ChromeHeadless",
+	"test_once": "ng test --watch=false",
+	"test_once_headless": "ng test --watch=false --browsers=ChromeHeadless"
   },
   "private": true,
   "dependencies": {

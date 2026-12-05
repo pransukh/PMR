@@ -36,4 +36,4 @@ jobs:
 
       # Step 4: Run tests
       - name: Run tests
-        run: npm run test_once
+        run: npm run test_once_headless

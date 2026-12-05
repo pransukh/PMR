@@ -1,7 +1,6 @@
 ﻿import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { Button } from "primeng/button";
 import { Router } from "@angular/router";
 import InputField from '../../utils/inputField/inputField.component';
 import DropDownMenu from '../../utils/dropDownMenu/dropDownMenu.component';
@@ -49,7 +48,7 @@ export interface SearchSlotRequest {
     selector: "ht-appointmentScheduling",
     templateUrl: "./appointmentScheduling.component.html",
     styleUrl: "./appointmentScheduling.component.css",
-    imports: [Button,CommonModule, FormsModule, ReactiveFormsModule, InputField, Calendar,DropDownMenu]
+    imports: [CommonModule, FormsModule, ReactiveFormsModule, InputField, Calendar,DropDownMenu]
 })
 
 class AppointmentScheduling {

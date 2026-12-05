@@ -1,15 +1,5 @@
 import { Routes } from '@angular/router';
-import { ProfileComponent } from '../components/profile/profile.component';
 import { AuthGuard } from './auth.guard';
-import PatientSearch from '../components/patient/patientSearch/patientSearch.component';
-import PatientDetails from '../components/patient/patientDetails/patientDetails.component';
-import Dashboard from '../components/dashboard/dashboard.component';
-import Appointments from '../components/appointments/appointments.component';
-import AppointmentScheduling from '../components/appointmentScheduling/appointmentScheduling.component';
-import PatientRegistration from '../components/patient/patientRegistration/patientRegistration.component';
-import Calendar from '../utils/calendar/calendar.component';
-import DropDownMenu from '../utils/dropDownMenu/dropDownMenu.component';
-import CalendarMultiDate from '../utils/calendarMultiDate/calendarMultiDate.component';
 
 export const routes: Routes = [
   {
@@ -19,56 +9,95 @@ export const routes: Routes = [
   },
   {
     path: 'profile',
-    component: ProfileComponent,
+    loadComponent: () =>
+      import('../components/profile/profile.component').then(
+        (module) => module.ProfileComponent,
+      ),
     canActivate: [AuthGuard]
   },
   {
     path: 'patients',
-    component: PatientSearch
+    loadComponent: () =>
+      import('../components/patient/patientSearch/patientSearch.component').then(
+        (module) => module.default,
+      ),
   },
   {
     path: 'patient/detail/:id',
-    component: PatientDetails
+    loadComponent: () =>
+      import('../components/patient/patientDetails/patientDetails.component').then(
+        (module) => module.default,
+      ),
   },
   {
     path: 'patient/new',
-    component: PatientRegistration
+    loadComponent: () =>
+      import('../components/patient/patientRegistration/patientRegistration.component').then(
+        (module) => module.default,
+      ),
   },
   {
     path: 'dashboard',
-    component: Dashboard
+    loadComponent: () =>
+      import('../components/dashboard/dashboard.component').then(
+        (module) => module.default,
+      ),
   },
   {
     path: 'appointments',
-    component: Appointments
+    loadComponent: () =>
+      import('../components/appointments/appointments.component').then(
+        (module) => module.default,
+      ),
   },
   {
     path: 'appointments/new',
-    component: AppointmentScheduling
+    loadComponent: () =>
+      import('../components/appointmentScheduling/appointmentScheduling.component').then(
+        (module) => module.default,
+      ),
   },
   {
     path: 'patient/detail/:id',
-    component: PatientDetails
+    loadComponent: () =>
+      import('../components/patient/patientDetails/patientDetails.component').then(
+        (module) => module.default,
+      ),
   },
   {
     path: 'users',
-    component: Dashboard
+    loadComponent: () =>
+      import('../components/dashboard/dashboard.component').then(
+        (module) => module.default,
+      ),
   },
   {
     path: 'reports',
-    component: Dashboard
+    loadComponent: () =>
+      import('../components/dashboard/dashboard.component').then(
+        (module) => module.default,
+      ),
   },
   {
     path: 'settings',
-    component: Dashboard
+    loadComponent: () =>
+      import('../components/dashboard/dashboard.component').then(
+        (module) => module.default,
+      ),
   },
   {
     path:'calendar',
-    component: Calendar
+    loadComponent: () =>
+      import('../utils/calendar/calendar.component').then(
+        (module) => module.default,
+      ),
   },
   {
     path:'ccd',
-    component: CalendarMultiDate
+    loadComponent: () =>
+      import('../utils/calendarMultiDate/calendarMultiDate.component').then(
+        (module) => module.default,
+      ),
   },
 
 

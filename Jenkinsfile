@@ -4,7 +4,7 @@ pipeline {
 
     environment {
         APP_NAME = 'pmr-dev'
-        NEXUS_REGISTRY = 'https://nexus.onlineprofile.in'
+        NEXUS_REGISTRY = 'nexus.onlineprofile.in'
         NEXUS_CREDENTIALS = 'cred-nexus'
     }
 

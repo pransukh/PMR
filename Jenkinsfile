@@ -54,6 +54,9 @@ pipeline {
                     )
                 ]) {
                     sh '''
+					 echo "Nexus Username: $NEXUS_USER"
+					 echo "Nexus Password Loaded: ${#NEXUS_PASSWORD} characters"
+					 
                         echo "$NEXUS_PASSWORD" | docker login \
                             ${NEXUS_REGISTRY} \
                             -u "$NEXUS_USER" \

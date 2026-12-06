@@ -54,6 +54,7 @@ pipeline {
                     )
                 ]) {
                     sh '''
+					    echo $DOCKER_USER $DOCKER_PASSWORD
                         set -e
 
                         trap 'docker logout || true' EXIT

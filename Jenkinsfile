@@ -5,7 +5,7 @@ pipeline {
     environment {
         APP_NAME = 'pmr-dev'
         DOCKERHUB_USERNAME = 'hitman97'
-        DOCKERHUB_CREDENTIALS = 'cred-dockerhub'
+        DOCKERHUB_CREDENTIALS = 'DOCKER_CREDS_ID'
     }
 
     stages {

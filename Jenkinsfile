@@ -4,13 +4,13 @@ pipeline {
 
     environment {
         APP_NAME = 'pmr-dev'
-        NEXUS_REGISTRY = 'docker.onlineprofile.in'
-        NEXUS_CREDENTIALS = 'cred-nexus'
+        DOCKERHUB_USERNAME = 'hitman97'
+        DOCKERHUB_CREDENTIALS = 'cred-dockerhub'
     }
 
     stages {
 
-        stage('Stages') {
+        stage('Start') {
             steps {
                 echo 'Starting Jenkins Pipeline...'
             }
@@ -39,32 +39,30 @@ pipeline {
                 sh '''
                     docker build \
                         -t ${APP_NAME}:${VERSION} \
-                        -t ${NEXUS_REGISTRY}/${APP_NAME}:${VERSION} .
+                        -t ${DOCKERHUB_USERNAME}/${APP_NAME}:${VERSION} .
                 '''
             }
         }
 
-        stage('Upload to Nexus') {
+        stage('Upload to Docker Hub') {
             steps {
                 withCredentials([
                     usernamePassword(
-                        credentialsId: "${NEXUS_CREDENTIALS}",
-                        usernameVariable: 'NEXUS_USER',
-                        passwordVariable: 'NEXUS_PASSWORD'
+                        credentialsId: "${DOCKERHUB_CREDENTIALS}",
+                        usernameVariable: 'DOCKER_USER',
+                        passwordVariable: 'DOCKER_PASSWORD'
                     )
                 ]) {
                     sh '''
-					 echo "Nexus Username: $NEXUS_USER"
-					 echo "Nexus Password Loaded: ${#NEXUS_PASSWORD} characters"
-					 
-                        echo "$NEXUS_PASSWORD" | docker login \
-                            ${NEXUS_REGISTRY} \
-                            -u "$NEXUS_USER" \
+                        set -e
+
+                        trap 'docker logout || true' EXIT
+
+                        echo "$DOCKER_PASSWORD" | docker login \
+                            -u "$DOCKER_USER" \
                             --password-stdin
 
-                        docker push ${NEXUS_REGISTRY}/${APP_NAME}:${VERSION}
-
-                        docker logout ${NEXUS_REGISTRY}
+                        docker push ${DOCKERHUB_USERNAME}/${APP_NAME}:${VERSION}
                     '''
                 }
             }
@@ -72,7 +70,8 @@ pipeline {
 
         stage('Finish') {
             steps {
-                echo "Pipeline Completed Successfully! Version: ${VERSION}"
+                echo "Pipeline Completed Successfully!"
+                echo "Docker Image: ${DOCKERHUB_USERNAME}/${APP_NAME}:${VERSION}"
             }
         }
     }

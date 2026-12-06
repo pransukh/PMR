@@ -44,30 +44,45 @@ pipeline {
             }
         }
 
-        stage('Upload to Docker Hub') {
-            steps {
-                withCredentials([
-                    usernamePassword(
-                        credentialsId: "${DOCKERHUB_CREDENTIALS}",
-                        usernameVariable: 'DOCKER_USER',
-                        passwordVariable: 'DOCKER_PASSWORD'
-                    )
-                ]) {
-                    sh '''
-					    echo $DOCKER_USER $DOCKER_PASSWORD
-                        set -e
+        
+stage('Upload to Docker Hub') {
+    steps {
+        echo 'Starting Docker Hub upload stage...'
 
-                        trap 'docker logout || true' EXIT
+        withCredentials([
+            usernamePassword(
+                credentialsId: "${DOCKERHUB_CREDENTIALS}",
+                usernameVariable: 'DOCKER_USER',
+                passwordVariable: 'DOCKER_PASSWORD'
+            )
+        ]) {
+            sh '''
+                set -eu
 
-                        echo "$DOCKER_PASSWORD" | docker login \
-                            -u "$DOCKER_USER" \
-                            --password-stdin
+                echo "Docker Hub upload started"
+                echo "Docker Hub Username: $DOCKER_USER"
 
-                        docker push ${DOCKERHUB_USERNAME}/${APP_NAME}:${VERSION}
-                    '''
-                }
-            }
+                if [ -z "$DOCKER_PASSWORD" ]; then
+                    echo "ERROR: Docker Hub password is empty"
+                    exit 1
+                fi
+
+                echo "Docker Hub password is loaded"
+
+                echo "$DOCKER_PASSWORD" | docker login \
+                    -u "$DOCKER_USER" \
+                    --password-stdin
+
+                echo "Docker Hub login successful"
+
+                docker push ${DOCKERHUB_USERNAME}/${APP_NAME}:${VERSION}
+
+                echo "Docker image uploaded successfully"
+            '''
         }
+    }
+}
+
 
         stage('Finish') {
             steps {
